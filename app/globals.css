@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* DynamicGradient rewrites these on every scroll frame. Only <html> reads
+   them, so stop them from inheriting: otherwise each update restyles every
+   element on the page and stutters scrolling and the nav animation. */
+@property --page-background { syntax: "*"; inherits: false; }
+@property --page-edge-color { syntax: "*"; inherits: false; }
+@property --page-background-size { syntax: "*"; inherits: false; }
+@property --page-background-position { syntax: "*"; inherits: false; }
+@property --page-background-repeat { syntax: "*"; inherits: false; }
+
 html {
   scroll-behavior: smooth;
   --graduation-background:

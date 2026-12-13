@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Copy, ExternalLink, BarChart3, Clock, MousePointer } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast, Toaster } from 'sonner';
 import PasswordProtection from '@/components/PasswordProtection';
 import { LoadingCard } from '@/components/LoadingState';
 
@@ -120,6 +120,8 @@ export default function UrlShortenerPage() {
   };
 
   return (
+    <>
+    <Toaster />
     <PasswordProtection>
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
       <div className="max-w-4xl mx-auto py-8">
@@ -368,5 +370,6 @@ export default function UrlShortenerPage() {
         </div>
       </div>
     </PasswordProtection>
+    </>
   );
 }
