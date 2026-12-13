@@ -139,6 +139,7 @@ export default function Page() {
                       width={1448}
                       height={1086}
                       quality={80}
+                      priority
                       style={{ clipPath: ganesaSpaceMockups.desktop }}
                       className="w-full h-auto object-contain"
                     />

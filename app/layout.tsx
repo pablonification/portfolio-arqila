@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Toaster } from "sonner";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import DynamicGradient from "@/components/DynamicGradient";
 
 const inter = localFont({ src: "./fonts/inter.woff2", variable: "--font-inter", weight: "400 700", display: "swap", fallback: ["Arial"] });
+// Rubik 80s Fade is trimmed to A-Z, a-z and space: it only styles a few headings.
 const rubik = localFont({ src: "./fonts/rubik.woff2", variable: "--font-rubik", weight: "400", display: "swap", fallback: ["Arial"] });
-const caveat = localFont({ src: "./fonts/caveat.woff2", variable: "--font-caveat", weight: "400 700", display: "swap", preload: false, fallback: ["cursive"], adjustFontFallback: false });
+// Caveat is trimmed to regular weight and basic English characters.
+const caveat = localFont({ src: "./fonts/caveat.woff2", variable: "--font-caveat", weight: "400", display: "swap", preload: false, fallback: ["cursive"], adjustFontFallback: false });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -76,7 +77,6 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </div>
-        <Toaster />
       </body>
     </html>
   );
