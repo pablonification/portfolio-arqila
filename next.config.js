@@ -4,7 +4,7 @@ module.exports = {
   // directory so the two never trample each other's output.
   distDir: process.env.PREVIEW_DIST_DIR || ".next",
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     minimumCacheTTL: 86400,
     remotePatterns: [
       {
