@@ -1,0 +1,168 @@
+/* ---------- the switch (used in both modes) ---------- */
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.45em 0.5em 0.45em 0.95em;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 20%);
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #17181b;
+  white-space: nowrap;
+  cursor: pointer;
+  view-transition-name: boring-switch;
+}
+
+.track {
+  position: relative;
+  width: 2.5em;
+  height: 1.5em;
+  border-radius: 999px;
+  background: #d9d6d2;
+  transition: background-color 200ms ease;
+}
+
+.knob {
+  position: absolute;
+  top: 0.2em;
+  left: 0.2em;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  transition: translate 240ms var(--ease-out);
+}
+
+.switch[aria-checked="true"] .track {
+  background: #17181b;
+}
+
+.switch[aria-checked="true"] .knob {
+  translate: 1em 0;
+}
+
+.switch:active {
+  scale: 0.97;
+}
+
+.switch:focus-visible {
+  outline: 2px solid #17181b;
+  outline-offset: 3px;
+}
+
+/* ---------- the plain hero ---------- */
+
+.plain {
+  padding: 96px 1rem 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  view-transition-name: hero-sheet;
+}
+
+/* Inside the card the switch sits flat: an outline, no lift. */
+.card .switch {
+  box-shadow: none;
+  border: 1px solid rgb(23 24 27 / 14%);
+}
+
+.words {
+  max-width: 38rem;
+}
+
+.name {
+  width: fit-content;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #17181b;
+  view-transition-name: plain-name;
+}
+
+.blurb {
+  margin-top: 0.75rem;
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #4b5563;
+  view-transition-name: plain-blurb;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  view-transition-name: plain-links;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0;
+  text-decoration: underline;
+  text-decoration-color: #d1d5db;
+  text-underline-offset: 4px;
+}
+
+.links a:hover {
+  text-decoration-color: #17181b;
+}
+
+.links a:focus-visible {
+  outline: 2px solid #17181b;
+  outline-offset: 4px;
+}
+
+.links svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 640px) {
+  .plain {
+    padding: 112px 3.5rem 0;
+  }
+
+  .card {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .plain {
+    padding-inline: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .knob {
+    transition: none;
+  }
+}

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
-    "dev:ip": "node -e \"const os = require('os'); const interfaces = os.networkInterfaces(); let ip = 'localhost'; for (const name of Object.keys(interfaces)) { for (const interface of interfaces[name]) { if (interface.family === 'IPv4' && !interface.internal) { ip = interface.address; break; } } if (ip !== 'localhost') break; } console.log('\\n\ud83d\ude80 Server starting...'); console.log('\ud83d\udcf1 Local: http://localhost:3000'); console.log('\ud83c\udf10 Network: http://' + ip + ':3000\\n');\" && next dev -H 0.0.0.0 -p 3000",
+    "dev:ip": "node -e \"const os = require('os'); const interfaces = os.networkInterfaces(); let ip = 'localhost'; for (const name of Object.keys(interfaces)) { for (const interface of interfaces[name]) { if (interface.family === 'IPv4' && !interface.internal) { ip = interface.address; break; } } if (ip !== 'localhost') break; } console.log('\\n🚀 Server starting...'); console.log('📱 Local: http://localhost:3000'); console.log('🌐 Network: http://' + ip + ':3000\\n');\" && next dev -H 0.0.0.0 -p 3000",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -55,6 +55,7 @@
     "date-fns": "^3.6.0",
     "embla-carousel-react": "8.5.1",
     "framer-motion": "^12.4.4",
+    "gsap": "^3.15.1",
     "input-otp": "1.4.1",
     "lucide-react": "^0.454.0",
     "matter-js": "^0.20.0",

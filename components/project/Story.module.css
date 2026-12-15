@@ -1,0 +1,617 @@
+/*
+  The story of a project, laid out like the rest of the scrapbook: every part
+  is a real thing on the page (a note, a strip of film, a sheet of paper, a
+  pile of stickers) and the handwriting says what it is.
+*/
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(4.5rem, 10vw, 8.5rem);
+  margin: clamp(3.5rem, 8vw, 6rem) 0 clamp(4rem, 8vw, 6rem);
+}
+
+/* ---------- the handwritten notes ---------- */
+
+.note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35em;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: var(--accent);
+  rotate: -3deg;
+  transform-origin: 0 100%;
+}
+
+.note em {
+  font-size: 0.7em;
+  font-style: normal;
+  color: var(--body);
+}
+
+.note svg {
+  flex: none;
+  width: 1.25em;
+  height: 1em;
+  margin-top: 0.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- the problem ---------- */
+
+.problem .note {
+  margin-bottom: 1.25rem;
+}
+
+.problem .reveal {
+  margin: 0;
+}
+
+.problem .statement {
+  font-size: clamp(2.2rem, 7vw, 5.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* The rest of it, on a slip of paper taped next to the big line. */
+.slip {
+  position: relative;
+  max-width: 30rem;
+  margin: 2.5rem 0 0 auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--paper);
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--ink) 14%, transparent),
+    0 14px 24px var(--shadow);
+  rotate: 1.5deg;
+}
+
+.slip::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.5rem;
+  margin-left: -2.75rem;
+  background: color-mix(in srgb, var(--mark) 82%, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+  rotate: -3deg;
+}
+
+.slip p {
+  margin-bottom: 0.8rem;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  letter-spacing: var(--tight, -0.02em);
+  color: var(--body);
+}
+
+.slip p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- how it works: notes along a trail ---------- */
+
+.journey .note {
+  margin-bottom: 2.25rem;
+}
+
+.trail {
+  position: relative;
+}
+
+.path {
+  display: none;
+}
+
+.trail ol {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* On a phone the trail runs straight down behind the notes. */
+.trail ol::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 50%;
+  border-left: 3px dashed color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+.stop {
+  position: relative;
+  width: 84%;
+  padding: 1.5rem 1.25rem 1.4rem;
+  background: var(--mark);
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--ink) 16%, transparent),
+    0 12px 20px var(--shadow);
+  color: var(--ink);
+  rotate: -2deg;
+  transition: rotate 300ms ease, translate 300ms ease;
+}
+
+.stop:nth-child(even) {
+  margin-left: auto;
+  background: color-mix(in srgb, var(--accent) 16%, #fff);
+  rotate: 2deg;
+}
+
+.stop:nth-child(3n) {
+  rotate: -1deg;
+}
+
+/* A strip of tape holding each note down. */
+.stop::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 4.25rem;
+  height: 1.3rem;
+  margin-left: -2.1rem;
+  background: rgb(255 255 255 / 55%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+  rotate: 3deg;
+}
+
+.stop span {
+  display: block;
+  font-size: 2.75rem;
+  line-height: 0.8;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.stop b {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.stop p {
+  margin-top: 0.35rem;
+  font-size: 1.05rem;
+  line-height: 1.38;
+  letter-spacing: var(--tight, -0.02em);
+  color: var(--body);
+}
+
+/* ---------- a closer look: real screens on a strip of film ---------- */
+
+.look .note {
+  margin-bottom: 1.5rem;
+}
+
+/*
+  1em is the width of one frame. The sprocket holes are punched out with a
+  mask, so the page shows through them. Same film as on the home page.
+*/
+.reel {
+  --hole: 0.052em;
+  position: relative;
+  width: 106vw;
+  margin-left: calc(50% - 53vw);
+  font-size: 80vw;
+  rotate: -1.5deg;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 30%));
+}
+
+.film {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background:
+    linear-gradient(rgb(255 255 255 / 7%), transparent 30% 70%, rgb(255 255 255 / 5%)),
+    #1b1614;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h26v20H0z M8 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") left top / auto var(--hole) repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h26v20H0z M8 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") left bottom / auto var(--hole) repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--hole) * 2 + 2px) no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h26v20H0z M8 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") left top / auto var(--hole) repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h26v20H0z M8 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") left bottom / auto var(--hole) repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--hole) * 2 + 2px) no-repeat;
+}
+
+.film::-webkit-scrollbar {
+  display: none;
+}
+
+.film:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.frames {
+  display: flex;
+  gap: 0.035em;
+  width: max-content;
+  min-width: 100%;
+  justify-content: center;
+  padding: calc(var(--hole) + 0.02em) 5vw calc(var(--hole) + 0.015em);
+}
+
+.cell {
+  flex: none;
+  width: 1em;
+}
+
+.cell img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.008em;
+}
+
+/* Printed along the edge of the film. */
+.print {
+  padding: 0.012em 0.004em 0;
+  font-size: clamp(15px, 0.03em, 22px);
+  line-height: 1.1;
+  color: #efe3cf;
+}
+
+/* The whole site in a browser window, overlapping the film. */
+.whole {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.5rem;
+}
+
+.reel + .whole {
+  margin-top: -1.5rem;
+}
+
+.aside {
+  margin: 0 0 0.6rem 0.5rem;
+  font-size: 1.7rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--body);
+  rotate: -2deg;
+  transform-origin: 0 100%;
+}
+
+.reel + .whole .aside {
+  margin-top: 3.25rem;
+}
+
+.window {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 30px 50px var(--shadow);
+  rotate: 1deg;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  background: #eceae4;
+}
+
+.bar i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #c9c6bd;
+}
+
+.bar span {
+  flex: 1;
+  max-width: 20rem;
+  margin-left: 0.6rem;
+  overflow: hidden;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #5b5a55;
+}
+
+.view {
+  height: min(72vh, 30rem);
+  overflow: hidden;
+}
+
+.view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+}
+
+/* ---------- what I built, and what with ---------- */
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4.5rem;
+}
+
+/* A sheet torn from a notebook: ruled lines, a margin, punched holes. */
+.sheet {
+  --row: 2.1rem;
+  position: relative;
+  padding: calc(var(--row) * 1.5) 1.25rem calc(var(--row) * 1) 3.5rem;
+  border-radius: 0.2rem;
+  background:
+    linear-gradient(90deg, transparent 2.6rem, color-mix(in srgb, var(--accent) 55%, transparent) 2.6rem calc(2.6rem + 2px), transparent calc(2.6rem + 2px)),
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), color-mix(in srgb, var(--ink) 13%, transparent) calc(var(--row) - 1px) var(--row)),
+    var(--paper);
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--ink) 14%, transparent),
+    0 18px 30px var(--shadow);
+  rotate: -1.2deg;
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.8rem;
+  width: 0.95rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 30%, var(--paper)) 0 0.4rem, transparent 0.44rem) center / 100% 6.3rem repeat-y;
+}
+
+.sheet .note {
+  display: flex;
+  height: calc(var(--row) * 2);
+  rotate: -2deg;
+}
+
+.checks li {
+  position: relative;
+  margin-bottom: var(--row);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: var(--row);
+  letter-spacing: var(--tight, -0.02em);
+}
+
+.checks li:last-child {
+  margin-bottom: 0;
+}
+
+/* A tick, drawn by hand. */
+.checks li::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: -2.45rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 13.5c2 1.6 3.6 3.6 4.8 6C11 13 15 8 21 4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 13.5c2 1.6 3.6 3.6 4.8 6C11 13 15 8 21 4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.tools .note {
+  margin-bottom: 1.75rem;
+}
+
+.pile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 0.6rem;
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem 0.6rem 0.7rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 8%),
+    0 8px 14px var(--shadow);
+  color: #17181b;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: var(--tight, -0.02em);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pile[data-movable] .sticker {
+  cursor: grab;
+}
+
+.pile[data-movable] .sticker:active {
+  cursor: grabbing;
+}
+
+/* A logo is either a picture or an icon wrapped in a span. */
+.sticker > :first-child {
+  display: block;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.sticker > :first-child svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) {
+  .stop:hover {
+    z-index: 2;
+    rotate: 0deg;
+    translate: 0 -0.4rem;
+  }
+}
+
+/* The notes land one after another once the trail scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .trail:not([data-seen]) .stop {
+    opacity: 0;
+  }
+
+  .trail[data-seen] .stop {
+    animation: land 600ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 90ms + 120ms);
+  }
+
+  .path {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1500ms ease-out;
+  }
+
+  .trail[data-seen] .path {
+    clip-path: inset(0);
+  }
+}
+
+/* transform, not translate: the notes already use translate to zig-zag. */
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (min-width: 900px) {
+  .problem {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: 2.5rem;
+    align-items: end;
+  }
+
+  .problem .note {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .slip {
+    margin: 0 0 -2rem;
+    rotate: 2.5deg;
+  }
+
+  /* The trail becomes a wave across the page and the notes sit on its bends. */
+  .path {
+    position: absolute;
+    top: 1rem;
+    left: calc(50% - 50vw);
+    display: block;
+    width: 100vw;
+    height: calc(100% - 4rem);
+    fill: none;
+    stroke: color-mix(in srgb, var(--ink) 46%, transparent);
+    stroke-width: 3.5;
+    stroke-dasharray: 3 13;
+    stroke-linecap: round;
+  }
+
+  .path path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .trail ol {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .trail ol::before {
+    content: none;
+  }
+
+  .stop {
+    width: auto;
+    min-height: 13.5rem;
+    padding: 1.75rem 1.4rem 1.5rem;
+  }
+
+  .stop:nth-child(even) {
+    margin-left: 0;
+    translate: 0 4.5rem;
+  }
+
+  .stop span {
+    font-size: 3.25rem;
+  }
+
+  .reel {
+    font-size: min(48vw, 46rem);
+  }
+
+  .whole {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    align-items: start;
+    column-gap: 2rem;
+  }
+
+  .reel + .whole {
+    margin-top: -3.5rem;
+  }
+
+  .aside,
+  .reel + .whole .aside {
+    margin: 7rem 0 0;
+    font-size: 2.1rem;
+    text-align: right;
+    transform-origin: 100% 100%;
+  }
+
+  .view {
+    height: min(74vh, 38rem);
+  }
+}
+
+@media (min-width: 1000px) {
+  .desk {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 4.5rem;
+  }
+
+  .tools {
+    padding-top: 3rem;
+  }
+
+  .sticker {
+    padding: 0.7rem 1.15rem 0.7rem 0.8rem;
+    font-size: 1.15rem;
+  }
+
+  .sticker > :first-child {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+}
+
+@media (hover: hover) and (min-width: 900px) {
+  .stop:nth-child(even):hover {
+    translate: 0 4.1rem;
+  }
+}
