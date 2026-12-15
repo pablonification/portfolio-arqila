@@ -1,0 +1,290 @@
+.about {
+  position: relative;
+  margin-bottom: 4rem;
+  overflow-x: clip;
+}
+
+.top {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 2.25rem;
+  padding: 0 1rem;
+}
+
+/* ---------- words ---------- */
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lead {
+  max-width: 30em;
+  font-size: clamp(18px, 1.45vw, 26px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #4a4347;
+}
+
+.instax {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.instax img {
+  flex: none;
+  width: min(46%, 220px);
+  height: auto;
+  rotate: -5deg;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 26%));
+}
+
+.instax figcaption {
+  font-size: clamp(20px, 1.6vw, 28px);
+  line-height: 1.05;
+  color: #444;
+  rotate: -2deg;
+}
+
+/* ---------- polaroids: they never sit on top of each other's photo ---------- */
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.1rem;
+  align-items: start;
+  padding: 0.75rem 0.4rem 0;
+}
+
+.polaroid {
+  position: relative;
+  padding: 7.5% 7.5% 0;
+  background: #fdfcf8;
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 14%),
+    0 5px 9px rgb(0 0 0 / 16%);
+  transition: rotate 300ms ease, translate 300ms ease;
+}
+
+.polaroid:nth-child(1) { rotate: -4deg; }
+.polaroid:nth-child(2) { rotate: 3deg; translate: 0 0.75rem; }
+.polaroid:nth-child(3) { rotate: 2.5deg; }
+.polaroid:nth-child(4) { rotate: -3.5deg; translate: 0 0.75rem; }
+
+.frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e5e5e5;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid p {
+  padding: 0.5rem 0 0.65rem;
+  text-align: center;
+  font-size: clamp(18px, 1.3vw, 26px);
+  line-height: 1;
+  white-space: nowrap;
+  color: #333;
+}
+
+.tape {
+  position: absolute;
+  z-index: 1;
+  top: -11px;
+  left: 50%;
+  width: 72px;
+  height: 22px;
+  margin-left: -36px;
+  background: rgb(255 226 130 / 80%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+  rotate: -4deg;
+}
+
+.polaroid:nth-child(even) .tape {
+  background: rgb(255 170 190 / 78%);
+  rotate: 5deg;
+}
+
+/* ---------- the film strip ---------- */
+
+/*
+  1em is the width of one frame. The sprocket holes are punched out with a
+  mask, so the page shows through them.
+*/
+.reel {
+  --hole: 0.2em; /* height of a perforation row */
+  position: relative;
+  z-index: 1;
+  width: 108%;
+  margin: 1.5rem 0 0 -4%;
+  font-size: 37vw;
+  rotate: -1.5deg;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 28%));
+}
+
+.film {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background:
+    linear-gradient(rgb(255 255 255 / 7%), transparent 30% 70%, rgb(255 255 255 / 5%)),
+    #1b1614;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h26v20H0z M8 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") left top / auto var(--hole) repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h26v20H0z M8 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") left bottom / auto var(--hole) repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--hole) * 2 + 2px) no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h26v20H0z M8 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") left top / auto var(--hole) repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h26v20H0z M8 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") left bottom / auto var(--hole) repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--hole) * 2 + 2px) no-repeat;
+}
+
+.film::-webkit-scrollbar {
+  display: none;
+}
+
+.film:focus-visible {
+  outline: 3px solid #17181b;
+  outline-offset: 4px;
+}
+
+.frames {
+  display: flex;
+  gap: 0.08em;
+  width: max-content;
+  min-width: 100%;
+  justify-content: center;
+  padding: calc(var(--hole) + 0.03em) 0.5em calc(var(--hole) + 0.02em);
+}
+
+.cell {
+  flex: none;
+  width: 1em;
+}
+
+.cell img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.02em;
+}
+
+/* printed along the edge of the film, like the maker's edge codes */
+.print {
+  display: flex;
+  flex-direction: column;
+  gap: 0.02em;
+  min-height: 0.36em;
+  padding: 0.05em 0.01em 0;
+  color: #f1c25b;
+}
+
+.print > span:last-child {
+  font-size: clamp(13px, 0.078em, 22px);
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: #efe3cf;
+}
+
+.stars {
+  display: flex;
+  gap: 0.01em;
+}
+
+.stars svg {
+  width: auto;
+  height: clamp(12px, 0.074em, 20px);
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .polaroid:hover {
+    rotate: 0deg;
+    translate: 0 -0.5rem;
+    z-index: 2;
+  }
+}
+
+@media (min-width: 640px) {
+  .about {
+    margin-bottom: 6rem;
+  }
+
+  .top {
+    padding: 0 6vw;
+  }
+
+  .photos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6vw;
+  }
+
+  .polaroid:nth-child(1) { rotate: -4deg; translate: 0 1.25rem; }
+  .polaroid:nth-child(2) { rotate: 3deg; translate: 0 -0.25rem; }
+  .polaroid:nth-child(3) { rotate: -2deg; translate: 0 1.75rem; }
+  .polaroid:nth-child(4) { rotate: 4deg; translate: 0 0.25rem; }
+
+  .reel {
+    font-size: 21vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Heading runs across the top; words on the left, polaroids on the right. */
+  .top {
+    grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.3fr);
+    gap: 0.9rem 4vw;
+    align-items: start;
+  }
+
+  .words {
+    display: contents;
+  }
+
+  .title {
+    grid-column: 1 / -1;
+    margin-bottom: 1.25rem;
+  }
+
+  .lead,
+  .instax {
+    grid-column: 1;
+  }
+
+  .photos {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: end;
+  }
+
+  .photos {
+    padding-bottom: 0;
+  }
+
+  /* the polaroids hang over the top edge of the film */
+  .reel {
+    margin-top: -1.6vw;
+    font-size: 12.4vw;
+  }
+
+  .words {
+    padding-bottom: 3.4vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid {
+    transition: none;
+  }
+}

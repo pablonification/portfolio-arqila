@@ -293,7 +293,9 @@ const Navbar = () => {
           }}
         >
           <span ref={iconRef}>
-            <Image src="/iconamoon_confused-face-fill.svg" alt="" width={24} height={24} priority />
+            <Image src="/dropout-bear-sticker.png" alt="" width={57} height={64} sizes="29px" priority data-mode="fun" />
+            {/* Boring mode swaps the bear for the plain face the site used to have. */}
+            <Image src="/iconamoon_confused-face-fill.svg" alt="" width={24} height={24} loading="eager" data-mode="boring" className="island-icon-plain" />
           </span>
         </Link>
 

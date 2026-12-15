@@ -34,6 +34,17 @@ body {
   font-family: var(--font-inter);
 }
 
+/* Every card on the home page is the same sheet of paper. */
+.paper-card {
+  border: 1px solid rgb(23 24 27 / 7%);
+  border-radius: 16px;
+  background: #fbfaf6;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 80%) inset,
+    0 1px 2px rgb(40 30 50 / 8%),
+    0 18px 34px -18px rgb(40 30 50 / 30%);
+}
+
 /* Content respects the notch; the document background fills the display. */
 .site-content {
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
@@ -111,17 +122,31 @@ body {
   color: #ffd8df;
 }
 
-.island-icon {
-  padding: 0 9px;
+/* The bear is centred in this box. Its width sets the space on the bear's
+   left; the margin makes the space before the first tab match it. */
+.island-link.island-icon {
+  width: 48px;
+  padding: 0;
+  margin-right: 3px;
 }
 
 .island-icon span {
   display: flex;
 }
 
+/* Fixed size: never let the narrow opening circle squeeze the picture. */
 .island-icon img {
-  width: 22px;
-  height: 22px;
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 32px;
+  /* The chin is a point, so the picture's weight sits a little high. */
+  translate: 0 1px;
+}
+
+.island-icon img.island-icon-plain {
+  height: 24px;
+  translate: none;
 }
 
 .island-icon-control {
@@ -132,8 +157,8 @@ body {
 }
 
 .island-icon-slot {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 32px;
 }
 
 .island-back {
@@ -167,6 +192,10 @@ body {
     font-size: 16px;
   }
 
+  .island-link.island-icon {
+    width: 52px;
+  }
+
   .island-content-detail {
     min-width: 280px;
   }
@@ -177,8 +206,9 @@ body {
     padding: 0 7px;
   }
 
-  .island-icon {
-    padding: 0 6px;
+  .island-link.island-icon {
+    width: 42px;
+    margin-right: 0;
   }
 }
 
@@ -240,5 +270,122 @@ body {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* ---------- boring mode (home page) ---------- */
+
+html[data-boring] [data-mode="fun"],
+html:not([data-boring]) [data-mode="boring"] {
+  display: none;
+}
+
+/*
+  Motion. Things arrive on --ease-out, leave on --ease-in, and move or resize
+  on --ease-move. None of them overshoot.
+*/
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Kept as its own layer so the hero can change underneath it. */
+.island-nav {
+  view-transition-name: site-nav;
+}
+
+/* Anything that exists in both modes glides to its new place and size. */
+::view-transition-group(*) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-move);
+}
+
+/* The striped sheet becomes the card early, then finishes resizing as a card. */
+::view-transition-old(hero-sheet),
+::view-transition-new(hero-sheet) {
+  height: 100%;
+  animation-duration: 300ms;
+}
+
+/* Words never scale. The old ones fade where they stand... */
+::view-transition-old(name-a),
+::view-transition-old(name-b),
+::view-transition-old(name-c),
+::view-transition-old(fun-blurb),
+::view-transition-old(plain-name),
+::view-transition-old(plain-blurb),
+::view-transition-old(plain-links) {
+  animation: mode-out 160ms var(--ease-in) both;
+  mix-blend-mode: normal;
+}
+
+/* ...and the new ones come up a few pixels, one line after another. */
+::view-transition-new(plain-name),
+::view-transition-new(plain-blurb),
+::view-transition-new(plain-links) {
+  animation: mode-in 480ms var(--ease-out) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(plain-name) {
+  animation-delay: 200ms;
+}
+
+::view-transition-new(plain-blurb) {
+  animation-delay: 260ms;
+}
+
+::view-transition-new(plain-links) {
+  animation-delay: 320ms;
+}
+
+/*
+  The big name waits until the sheet is wide enough to hold it, and has to be
+  done by the time the sheet stops growing (560ms): the photo and stickers
+  stay covered until this whole transition is over.
+*/
+::view-transition-new(name-a),
+::view-transition-new(name-b),
+::view-transition-new(name-c),
+::view-transition-new(fun-blurb) {
+  --mode-rise: 8%;
+  animation: mode-in 280ms var(--ease-out) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(name-a) {
+  animation-delay: 200ms;
+}
+
+::view-transition-new(name-b) {
+  animation-delay: 240ms;
+}
+
+::view-transition-new(name-c),
+::view-transition-new(fun-blurb) {
+  animation-delay: 280ms;
+}
+
+/* When the projects were off screen before, they come up from below the card. */
+::view-transition-new(works-section):only-child {
+  --mode-rise: 40px;
+  animation: mode-in 480ms var(--ease-out) 120ms both;
+}
+
+::view-transition-old(works-section):only-child {
+  animation: mode-out 180ms var(--ease-in) both;
+}
+
+@keyframes mode-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mode-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mode-rise, 10px));
   }
 }

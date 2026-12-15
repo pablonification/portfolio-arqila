@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { usePathname } from "next/navigation";
+import { pageBackground } from "@/lib/project-themes";
 import {
   GRADUATION_THEME_EVENT,
   type GraduationThemeDetail,
@@ -35,7 +37,14 @@ const randomBlobShape = () => {
   return `${Array.from({ length: 4 }, corner).join(" ")} / ${Array.from({ length: 4 }, corner).join(" ")}`;
 };
 
+const DEFAULT_BACKGROUND: [string, string] = ["#FFB7C3", "#BCF4F5"];
+
+const channels = (hex: string) =>
+  [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
+
 const DynamicGradient = () => {
+  // Project pages bring their own colours; everything else keeps pink to cyan.
+  const [from, to] = pageBackground(usePathname()) ?? DEFAULT_BACKGROUND;
   const [pageView, setPageView] = useState({ progress: 0, y: 0, height: 0 });
   const [coverVisible, setCoverVisible] = useState(false);
   const [blobVisible, setBlobVisible] = useState(false);
@@ -243,9 +252,9 @@ const DynamicGradient = () => {
     const height = pageView.height || window.innerHeight;
     const startY = pageView.y - progress * height;
     const endY = startY + height;
-    const gradient = `linear-gradient(to bottom, #FFB7C3 ${startY}px, #BCF4F5 ${endY}px)`;
-    const start = [255, 183, 195];
-    const end = [188, 244, 245];
+    const gradient = `linear-gradient(to bottom, ${from} ${startY}px, ${to} ${endY}px)`;
+    const start = channels(from);
+    const end = channels(to);
     const edgeColor = start.map((channel, i) => Math.round(channel + (end[i] - channel) * progress));
     root.style.setProperty("--page-background", coverVisible ? "var(--graduation-background)" : gradient);
     root.style.setProperty("--page-edge-color", coverVisible ? "#d2baf0" : `rgb(${edgeColor.join(" ")})`);
@@ -257,7 +266,7 @@ const DynamicGradient = () => {
         root.style.removeProperty(property);
       }
     };
-  }, [pageView, coverVisible]);
+  }, [pageView, coverVisible, from, to]);
 
   const revealStyle = {
     translate: `${reveal.x}px ${reveal.y}px`,

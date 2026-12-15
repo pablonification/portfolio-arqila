@@ -370,20 +370,13 @@ const TechStackCard: React.FC = () => {
   return (
     <div
       ref={cardRef}
-      className="h-full bg-white/90 backdrop-blur-sm rounded-xl p-6 md:p-8 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1),0_10px_20px_-5px_rgba(0,0,0,0.08),inset_0_2px_0_rgba(255,255,255,0.8),inset_0_-1px_0_rgba(0,0,0,0.1)] border border-gray-200/50 relative overflow-hidden"
+      className="paper-card relative h-full overflow-hidden p-6 md:p-8"
     >
-      {/* 3D Inner Glow Effect */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/60 via-transparent to-gray-100/40 rounded-xl pointer-events-none"></div>
-      {/* Top Highlight */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent rounded-t-xl"></div>
-      {/* Bottom Shadow */}
-      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gray-200/50 to-transparent rounded-b-xl"></div>
-
       <h2
-        className="max-w-2xl font-medium text-gray-600 mb-6 tracking-tighter relative z-10"
+        className="mb-6 font-medium text-gray-600 tracking-tighter"
         style={{ fontSize: "clamp(1.25rem, 1.5vw, 1.5rem)" }}
       >
-        And here's my tech stack...
+        And here&apos;s my tech stack...
       </h2>
       <div
         ref={containerRef}

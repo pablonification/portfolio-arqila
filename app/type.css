@@ -1,0 +1,36 @@
+/*
+  The site's type. Everything reads these names:
+    --font-inter    body text (Geist)
+    --font-display  the big name and project titles (Archivo, black and narrow, in capitals)
+    --font-serif    the italic serif used for small accents (Instrument Serif)
+*/
+:root {
+  --font-inter: var(--font-geist);
+  --font-display: var(--font-archivo);
+  --font-serif: var(--font-instrument);
+  --display-weight: 900;
+  --display-stretch: 62%;
+  --display-tracking: -0.015em;
+  /* Project titles: a touch larger than their base size. Wider screens raise it. */
+  --display-scale: 1.05;
+  /* The old tight letter-spacing was tuned for Inter. Geist has narrower word spaces. */
+  --tight: -0.02em;
+  --tighter: -0.032em;
+}
+
+.tracking-tight { letter-spacing: var(--tight); }
+.tracking-tighter { letter-spacing: var(--tighter); }
+
+/* Poster type: heavy, narrow, all capitals. */
+.font-rubik {
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+}
+
+.font-serif {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}

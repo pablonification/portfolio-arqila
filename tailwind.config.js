@@ -13,7 +13,8 @@ module.exports = {
     extend: {
       fontFamily: {
         inter: ["var(--font-inter)"],
-        rubik: ["var(--font-rubik)"],
+        rubik: ["var(--font-display)"],
+        serif: ["var(--font-serif)"],
         caveat: ["var(--font-caveat)"],
       },
       keyframes: {

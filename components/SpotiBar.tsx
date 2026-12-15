@@ -1,6 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { GRADUATION_THEME_EVENT } from "@/lib/graduation-theme";
+import {
+  GRADUATION_THEME_EVENT,
+  MUSIC_TOGGLE_EVENT,
+  type MusicToggleDetail,
+} from "@/lib/graduation-theme";
 
 interface Lyric {
   start: number;
@@ -233,21 +237,34 @@ const PlayPauseButton = ({
 export default function SpotiBar() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playerRef = useRef<HTMLDivElement | null>(null);
+  // Set when playback was started from outside the bar (the hero record).
+  const originRef = useRef<HTMLElement | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentLyricIndex, setCurrentLyricIndex] = useState<number>(-1);
   const [prevLyricIndex, setPrevLyricIndex] = useState<number>(-1);
   const [isHovered, setIsHovered] = useState<boolean>(false);
 
-  const handlePlayPause = () => {
-    if (!audioRef.current) return;
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      void audioRef.current.play().catch(() => {
-        // Playback can be rejected by the browser; the play event owns the UI state.
-      });
+  const toggleAudio = (origin: HTMLElement | null) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      return;
     }
+    originRef.current = origin;
+    void audio.play().catch(() => {
+      // Playback can be rejected by the browser; the play event owns the UI state.
+    });
   };
+
+  const handlePlayPause = () => toggleAudio(null);
+
+  useEffect(() => {
+    const handleToggle = (event: Event) =>
+      toggleAudio((event as CustomEvent<MusicToggleDetail>).detail?.origin ?? null);
+    window.addEventListener(MUSIC_TOGGLE_EVENT, handleToggle);
+    return () => window.removeEventListener(MUSIC_TOGGLE_EVENT, handleToggle);
+  }, []);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -258,7 +275,7 @@ export default function SpotiBar() {
         new CustomEvent(GRADUATION_THEME_EVENT, {
           detail: {
             playing,
-            player: playerRef.current,
+            player: originRef.current ?? playerRef.current,
           },
         })
       );

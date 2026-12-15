@@ -31,6 +31,8 @@ import { useSpring, animated, to } from "@react-spring/three";
 
 import cardGLB from "@/public/card/card.glb";
 import lanyard from "@/public/card/lanyard.webp";
+// The card picture. Same layout as the one baked into card.glb, with the suit photo.
+import cardFace from "@/public/card/card-face.png";
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
@@ -148,6 +150,12 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
 
   const { nodes, materials } = useGLTF(cardGLB) as any;
   const texture = useTexture(lanyard.src);
+  const cardFaceMap = useTexture(cardFace.src, (loaded) => {
+    // Match how the model file reads its own picture: not flipped, sRGB colours.
+    loaded.flipY = false;
+    loaded.colorSpace = THREE.SRGBColorSpace;
+    loaded.needsUpdate = true;
+  });
   // Improve texture quality:
   texture.minFilter = THREE.LinearFilter;
   texture.magFilter = THREE.LinearFilter;
@@ -290,7 +298,7 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
           >
             <mesh geometry={nodes.card.geometry}>
               <meshPhysicalMaterial
-                map={materials.base.map}
+                map={cardFaceMap}
                 map-anisotropy={16}
                 clearcoat={1}
                 clearcoatRoughness={0.15}
@@ -313,7 +321,9 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
             </animated.mesh>
             <AnimatedText
               position={[0, 0.37, 0.01]}
-              scale={finalScale.to((s) => [0.045 * s, 0.045 * s, 0.045 * s]) as any}
+              scale={finalScale.to((s) => [0.036 * s, 0.036 * s, 0.036 * s]) as any}
+              font="/card/archivo-wide.ttf"
+              letterSpacing={0.04}
               color={textSpring.color as unknown as string}
               anchorX="center"
               anchorY="middle"
