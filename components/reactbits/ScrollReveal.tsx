@@ -296,9 +296,22 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
             })
           : null;
       resizeObserver?.observe(textEl);
+      // After a client-side navigation the page's stylesheet can land after this runs,
+      // so the trigger positions are measured on the unstyled page. Re-measure when it settles.
+      let bodyHeight = document.body.offsetHeight;
+      const bodyObserver =
+        typeof ResizeObserver !== 'undefined'
+          ? new ResizeObserver(() => {
+              if (document.body.offsetHeight === bodyHeight) return;
+              bodyHeight = document.body.offsetHeight;
+              ScrollTrigger.refresh();
+            })
+          : null;
+      bodyObserver?.observe(document.body);
 
       return () => {
         resizeObserver?.disconnect();
+        bodyObserver?.disconnect();
         pieces.forEach(piece => {
           piece.style.opacity = '';
           piece.style.transform = '';
