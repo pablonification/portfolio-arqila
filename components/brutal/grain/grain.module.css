@@ -1,0 +1,277 @@
+/*
+  Version 6, Grain. Black page, photos burnt down to pure grain, one blue
+  mark. The quiet one: small type in a side column, pictures in long strips.
+*/
+.page {
+  --blue: #1230ff;
+  --sky: #5b78ff;
+  --ink: #060606;
+  --bone: #e8e8e3;
+  --side: 21vw;
+  --pad: clamp(14px, 1.5vw, 24px);
+  --select-ground: #1230ff;
+  --select-ink: #fff;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(12px, 0.92vw, 15px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.page a { color: inherit; text-decoration: none; }
+.page a:focus-visible, .page button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+
+/*
+  Photo to grain. Noise is laid over the photo, the pair is softened a little,
+  then the contrast is pushed until only black and white are left. More
+  softening (`--rough`) makes bigger, rougher grain.
+*/
+.dither {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  filter: grayscale(1) blur(var(--rough, 0.5px)) contrast(8);
+  transition: filter 0.35s ease;
+}
+
+.dither img { filter: brightness(var(--expose, 0.8)); transition: filter 0.35s ease; }
+
+.dither::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.2' intercept='-1.1'/%3E%3CfeFuncG type='linear' slope='3.2' intercept='-1.1'/%3E%3CfeFuncB type='linear' slope='3.2' intercept='-1.1'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+}
+
+.side { display: flex; flex-direction: column; gap: 1.3em; }
+.side p, .side h1, .side h2, .side h3 { max-width: 26ch; margin: 0; font-size: inherit; font-weight: 500; }
+.side h1, .side h3 { font-weight: 700; }
+.page h2.code { margin: 0; font-size: inherit; font-weight: 500; }
+.nav { display: grid; gap: 0.15em; margin-top: auto; color: var(--sky); }
+.nav a:hover { color: #fff; }
+.work > h2 + p { max-width: 40ch; margin: 0; }
+.code { color: var(--sky); font-variant-numeric: tabular-nums; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  height: 100svh;
+  min-height: 520px;
+  padding: var(--pad) 0 var(--pad) var(--pad);
+}
+
+.hero .side { justify-content: flex-start; }
+
+.cuts {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--pad);
+  min-height: 0;
+}
+
+.cut { position: relative; overflow: hidden; }
+
+.heroWord {
+  position: absolute;
+  right: var(--pad);
+  bottom: 31%;
+  margin: 0;
+  color: var(--blue);
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-size: 12vw;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+/* ---------- Work ---------- */
+
+.works { display: grid; gap: var(--pad); padding: clamp(50px, 8vw, 130px) 0 0 var(--pad); }
+
+.work {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+}
+
+.work .side { padding-right: 2em; }
+.work .side b { color: var(--sky); font-weight: 500; }
+
+.strip {
+  position: relative;
+  height: 21vw;
+  overflow: hidden;
+}
+
+.stripName {
+  position: absolute;
+  bottom: -0.04em;
+  left: 0.12em;
+  color: var(--blue);
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-size: 8.6vw;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.86;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+/* A dark screenshot is printed as a negative, so every strip reads light with blue on top. */
+.strip[data-dark="true"] .dither { filter: grayscale(1) invert(1) blur(var(--rough, 0.5px)) contrast(8); }
+
+/* Looking at a strip develops it: the grain clears and the real picture shows. */
+.work:hover .dither, .work:focus-visible .dither { filter: grayscale(1) blur(0) contrast(1.1); }
+.work:hover .dither::after, .work:focus-visible .dither::after { opacity: 0; }
+.work:hover .dither img, .frame:hover .dither img { filter: none; }
+
+/* ---------- Record ---------- */
+
+.record {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+  padding: clamp(60px, 9vw, 150px) var(--pad) clamp(60px, 9vw, 150px) calc(var(--side) + var(--pad));
+}
+
+.record ul { margin: 1em 0 0; padding: 0; list-style: none; }
+.record li { padding: 0.45em 0; }
+.record li a { display: block; }
+.record b { display: block; font-weight: 700; }
+.record span { opacity: 0.62; }
+.record li[data-past="true"] { opacity: 0.55; }
+.record a:hover b { color: var(--sky); }
+.record ul + .code { margin-top: 2.4em !important; }
+
+.stack {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  padding: 0 var(--pad) clamp(60px, 9vw, 150px);
+}
+
+.stack dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2vw; margin: 0; }
+.stack dt { margin-bottom: 0.4em; opacity: 0.55; }
+.stack dd { margin: 0; }
+.tick { display: inline-block; width: 0.8em; margin-right: 0.15em; color: var(--blue); vertical-align: -0.05em; }
+.films { margin: 1em 0 0; opacity: 0.62; }
+
+/* ---------- Off the clock ---------- */
+
+.reel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--pad);
+  padding: 0 var(--pad);
+}
+
+.frame { position: relative; aspect-ratio: 3 / 4.4; margin: 0; overflow: hidden; }
+.frame:hover .dither { filter: grayscale(1) blur(0) contrast(1.15); }
+.frame:hover .dither::after { opacity: 0; }
+
+.reelBurst {
+  position: absolute;
+  top: 12%;
+  left: 49%;
+  width: 21%;
+  color: var(--blue);
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+}
+
+
+.tape {
+  position: absolute;
+  bottom: 9%;
+  left: calc(var(--pad) * 2);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.2em 0.8em;
+  padding: 1em 1.3em;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tape i { grid-column: 2; font-style: normal; font-weight: 500; opacity: 0.8; }
+.tape:hover { background: #fff; color: var(--blue); }
+.tapeIcon { width: 0.8em; height: 0.9em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tapeIcon[data-playing="true"] { clip-path: none; }
+
+/* ---------- Contact ---------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  align-items: end;
+  padding: clamp(70px, 11vw, 180px) var(--pad) calc(var(--pad) * 2);
+}
+
+.contact .side a { display: block; }
+.contact .side a:hover { color: var(--sky); }
+
+.mail {
+  display: block;
+  color: var(--bone);
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.mail:hover { color: #fff; }
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .page { font-size: 13px; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--pad);
+    padding: var(--pad);
+  }
+
+  .hero .side { gap: 0.7em; }
+  .hero .side p { max-width: none; }
+  .nav { display: flex; flex-wrap: wrap; gap: 0.2em 1em; margin-top: 0; }
+  .stack { grid-template-columns: 1fr; gap: 14px; }
+  .stack dl { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .heroWord { font-size: 27vw; bottom: 33%; right: 2vw; }
+
+  .works { padding: 60px var(--pad) 0; gap: 34px; }
+  .work { grid-template-columns: 1fr; gap: 10px; }
+  .work .strip { order: -1; height: 50vw; }
+  .work .side { gap: 0.5em; }
+  .work .side p { max-width: 38ch; }
+  .stripName { font-size: 16vw; }
+
+  .record { grid-template-columns: 1fr; gap: 40px; padding: 60px var(--pad); }
+  .reel { grid-template-columns: 1fr 1fr; padding-bottom: 90px; }
+  .frame:first-child { grid-column: span 2; aspect-ratio: 4 / 3; }
+  .reelBurst { top: 34%; left: 52%; width: 44%; }
+  .tape { bottom: 14px; left: var(--pad); }
+  .contact { grid-template-columns: 1fr; gap: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dither, .dither::after { transition: none; }
+}

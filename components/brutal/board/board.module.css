@@ -1,0 +1,394 @@
+/*
+  Version 5, Board. The page is one wall of square tiles with no gaps, like a
+  pinned moodboard: black-and-white photos, flat blue, and cut-out shapes.
+*/
+.page {
+  --blue: #1230ff;
+  --ink: #0a0a0a;
+  --paper: #f3f3f0;
+  --select-ground: #1230ff;
+  --select-ink: #fff;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+}
+
+.page a { color: inherit; text-decoration: none; }
+.page a:focus-visible, .page button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(33.3333vw, auto);
+}
+
+.tile {
+  position: relative;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--ink);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  container-type: inline-size;
+}
+
+.tile > img { position: absolute; inset: 0; }
+.tile[data-span="2"] { grid-column: span 2; }
+
+/* A small label, always readable whatever is behind it. */
+.chip {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  padding: 0.5em 0.8em;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- Who ---------- */
+
+.bit {
+  position: absolute;
+  aspect-ratio: 1;
+  background: var(--blue);
+}
+
+.shout {
+  display: grid;
+  background: var(--paper);
+  color: var(--blue);
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.82;
+  text-transform: uppercase;
+  --fit-tracking: -0.01em;
+}
+
+/* The name, photocopied one time too many. */
+.rough {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  filter: url(#rough);
+}
+
+.rough > * {
+  display: grid;
+  align-items: center;
+  padding: 0 4%;
+}
+
+.rough > * > * { scale: 1 1.22; }
+.shoutLast { background: var(--ink); }
+
+.bigStar {
+  position: absolute;
+  top: 14%;
+  left: -12%;
+  width: 124%;
+  color: var(--blue);
+  rotate: 9deg;
+}
+
+.pane {
+  position: absolute;
+  top: var(--py, 34%);
+  left: var(--px, 50%);
+  width: 46%;
+  height: 54%;
+  translate: -50% -50%;
+  background: var(--blue);
+  mix-blend-mode: screen;
+  transition: top 0.18s ease-out, left 0.18s ease-out;
+  pointer-events: none;
+}
+
+.framed {
+  display: grid;
+  padding: 13% 17% 0;
+  background: var(--blue);
+  grid-template-rows: 1fr auto;
+}
+
+.frame { position: relative; min-height: 0; }
+.frame > img { position: absolute; inset: 0; }
+
+.frameName {
+  position: absolute;
+  top: 49%;
+  right: 0;
+  left: 0;
+  color: var(--blue);
+  font-size: 6.6cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.frameNote {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.9em 0;
+}
+
+.headBurst {
+  position: absolute;
+  top: -2%;
+  left: 20%;
+  width: 62%;
+  color: var(--blue);
+}
+
+/* ---------- Say ---------- */
+
+.blurTile {
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+}
+
+.blurWord {
+  color: var(--ink);
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-size: 37cqw;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  scale: 1 2.1;
+  filter: blur(0.045em);
+  transition: filter 0.4s ease;
+}
+
+.blurTile:hover .blurWord { filter: none; }
+
+.about {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.about p { max-width: 30ch; margin: 0; }
+
+.aboutBurst {
+  position: absolute;
+  top: -6%;
+  right: -8%;
+  width: 78%;
+  color: var(--ink);
+}
+
+.aboutLine {
+  position: relative;
+  margin-bottom: 0.5em !important;
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.songTile { cursor: pointer; }
+
+.songWord {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-size: 21cqw;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  scale: 1 2.7;
+  filter: url(#smear-y);
+  transition: filter 0.3s ease;
+}
+
+.songTile:hover .songWord, .songTile[data-playing="true"] .songWord { filter: none; }
+
+/* ---------- Work ---------- */
+
+.work { display: block; background: var(--blue); }
+.shot { position: absolute; inset: 0; }
+
+.workName {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  translate: 0 -50%;
+  color: var(--blue);
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-size: 15.6cqw;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  scale: 1 1.9;
+}
+
+/* Look 1: the screenshot sits in a thick blue frame. */
+.work[data-look="1"] .shot { inset: 9% 16% 31%; }
+.work[data-look="1"] .workName { top: auto; bottom: 10%; translate: none; color: #fff; scale: 1 1.5; }
+
+/* Look 2: a blue block prints over the screenshot, the name knocked out of it. */
+.work[data-look="2"] .workName {
+  top: auto;
+  bottom: 18%;
+  right: auto;
+  left: 0;
+  translate: none;
+  padding: 0.12em 0.2em 0.06em;
+  background: var(--blue);
+  color: #fff;
+  scale: 1 1;
+  font-size: 14cqw;
+}
+
+.more {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 5% 5% 14%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.work:hover .more, .work:focus-visible .more { opacity: 1; }
+
+/* ---------- Record ---------- */
+
+.list { padding: 5%; }
+.list[data-tone="paper"] { background: var(--paper); color: var(--ink); }
+.list[data-tone="blue"] { background: var(--blue); }
+
+.list h2 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-size: 15cqw;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.list[data-tone="ink"] h2 { color: #3050ff; }
+.list[data-tone="paper"] h2 { color: var(--blue); }
+
+.list ul { margin: 0; padding: 0; list-style: none; }
+
+.list li, .list li a {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1em;
+}
+
+.list li { padding: 0.28em 0; }
+.list li:has(a) { display: block; }
+.list b { font-weight: 700; }
+.list span { opacity: 0.75; }
+.list a:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* ---------- Contact ---------- */
+
+/* A blue sheet with a star cut out of it. The photo shows through the hole. */
+.cutSheet {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 97'%3E%3Cpath transform='rotate(-12 50 48)' d='M50 2 61.8 37.6h37.4L68.9 59.6l11.6 35.6L50 73.2 19.5 95.2l11.6-35.6L.8 37.6h37.4z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--star) center / 74% no-repeat, linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+  mask: var(--star) center / 74% no-repeat, linear-gradient(#000, #000);
+  mask-composite: exclude;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5%;
+  background: var(--blue);
+}
+
+.spread {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin: 0;
+}
+
+.spread a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.mail {
+  display: block;
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  scale: 1 1.7;
+  transition: filter 0.3s ease;
+}
+
+.mail:hover { filter: blur(0.05em); }
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(50vw, auto);
+    grid-auto-flow: dense;
+  }
+
+  .tile[data-wide], .tile[data-span="2"] { grid-column: span 2; }
+  .shout { min-height: 100vw; }
+  .about { min-height: 80vw; padding: 5%; }
+  .aboutBurst { top: -9%; right: -6%; width: 54%; }
+  .work[data-look="1"] .shot { inset: 8% 16% 42%; }
+  .work[data-look="1"] .workName { bottom: 22%; }
+  .list { padding: 6% 5% 9%; }
+  .contact { min-height: 70vw; padding: 4%; }
+  .chip { font-size: 11px; }
+  .more { display: none; }
+  .frameNote { font-size: 9.5px; white-space: nowrap; }
+  .spread { flex-wrap: wrap; justify-content: flex-start; gap: 0.3em 1.1em; }
+  .contact .spread:first-child { justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pane, .blurWord, .songWord, .more, .mail { transition: none; }
+}

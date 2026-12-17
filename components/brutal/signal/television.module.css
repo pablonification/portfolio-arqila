@@ -1,0 +1,312 @@
+/*
+  The television. Every size is in `cqw`, a share of the set's own width,
+  so the same drawing works at any size.
+*/
+.tv {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  --osd: #5dff8f;
+}
+
+.defs {
+  position: absolute;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  padding: 3.4cqw 3.4cqw 0;
+  border-radius: 2cqw 2cqw 1.4cqw 1.4cqw;
+  background:
+    linear-gradient(to bottom, #444442 0, #2e2e2c 1.2cqw, #262625 60%, #1c1c1b 100%);
+  box-shadow:
+    inset 0 0.25cqw 0 rgb(255 255 255 / 12%),
+    inset 0 -0.5cqw 0.8cqw rgb(0 0 0 / 45%);
+}
+
+/* The dark recess the tube sits in. */
+.bezel {
+  padding: 2.4cqw 2.6cqw;
+  border-radius: 3cqw;
+  background: #0d0d0d;
+  box-shadow:
+    inset 0 0.6cqw 1.2cqw #000,
+    0 0.15cqw 0 rgb(255 255 255 / 10%);
+}
+
+.tube {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #050508;
+  clip-path: url(#crt-glass);
+  overflow: hidden;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, #3a52ff 0%, #2337e6 55%, #1626b8 100%);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.15) contrast(1.08) blur(0.06cqw);
+}
+
+/* The title card: white type that bleeds a little, the way a tube does. */
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 7.5cqw 3cqw 12.5cqw;
+  color: #fff;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  filter: blur(0.11cqw);
+  text-shadow:
+    0 0 0.5cqw rgb(255 255 255 / 75%),
+    0 0 2.4cqw rgb(190 205 255 / 55%);
+}
+
+.cardSmall {
+  font-size: 4.5cqw;
+}
+
+.cardName {
+  font-size: 7.9cqw;
+  white-space: nowrap;
+}
+
+.cardLast {
+  align-self: flex-end;
+  font-size: 12.4cqw;
+  line-height: 0.84;
+}
+
+.osd {
+  position: absolute;
+  top: 6.5cqw;
+  left: 6.5cqw;
+  color: var(--osd);
+  font-family: var(--font-osd), ui-monospace, monospace;
+  font-size: 4.6cqw;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0.14cqw 0.14cqw 0 rgb(0 20 5 / 70%),
+    0 0 0.7cqw rgb(93 255 143 / 80%);
+  transform: skewX(-8deg);
+  white-space: nowrap;
+}
+
+.osdLow {
+  top: auto;
+  bottom: 7cqw;
+  font-size: 3.6cqw;
+}
+
+/* Snow between channels. */
+.static {
+  position: absolute;
+  inset: -20%;
+  background: #777
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3 0 0 0 -1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  visibility: hidden;
+}
+
+.tube[data-tuning="true"] .static {
+  visibility: visible;
+  animation: snow 170ms steps(4) both;
+}
+
+@keyframes snow {
+  0% { translate: 0 0; }
+  100% { translate: 9% -7%; }
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 20 / 22%) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+/* The glass in front: darker at the edges, one soft reflection top left. */
+.glass {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 26% 20% at 24% 22%, rgb(255 255 255 / 22%), transparent 100%),
+    radial-gradient(ellipse at 50% 50%, transparent 52%, rgb(0 0 16 / 55%) 100%);
+  pointer-events: none;
+}
+
+.tap {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* Power off: the picture folds into a line, then it is gone. */
+.picture,
+.lines {
+  transition: transform 260ms cubic-bezier(0.7, 0, 0.84, 0), filter 260ms linear;
+}
+
+.tube[data-on="false"] .picture {
+  transform: scale(1, 0.004);
+  filter: brightness(8);
+  transition:
+    transform 220ms cubic-bezier(0.7, 0, 0.84, 0),
+    filter 220ms linear,
+    visibility 0s 420ms;
+  visibility: hidden;
+}
+
+.tube[data-on="false"] .lines,
+.tube[data-on="false"] .tap {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture,
+  .tube[data-on="false"] .picture {
+    transition: none;
+  }
+  .tube[data-tuning="true"] .static {
+    animation: none;
+  }
+}
+
+/* ---------- The strip of controls ---------- */
+
+.panel {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  height: 11.5cqw;
+  padding: 0 1cqw 0.6cqw 3.2cqw;
+}
+
+.knob {
+  flex: none;
+  width: 6.4cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #1b1b1b 0 52%, #070707 54% 100%);
+  box-shadow: 0 0.2cqw 0 rgb(255 255 255 / 8%);
+}
+
+.plate {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  height: 7.2cqw;
+  padding: 0 2.2cqw 0 3cqw;
+  border: 0.14cqw solid #0b0b0b;
+  background: #1f1f1e;
+  box-shadow: inset 0 0.15cqw 0 rgb(255 255 255 / 6%);
+}
+
+.brand {
+  width: 3.4cqw;
+  color: #d8d8d4;
+}
+
+.keys {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.4cqw;
+}
+
+.keys label {
+  display: grid;
+  justify-items: center;
+  gap: 0.6cqw;
+  color: #c9c9c4;
+  font-size: max(1.15cqw, 6px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.keys button {
+  position: relative;
+  display: block;
+  width: 3.4cqw;
+  height: 2.5cqw;
+  border-radius: 0.2cqw;
+  background: #0c0c0c;
+  box-shadow:
+    inset 0 0.15cqw 0 rgb(255 255 255 / 14%),
+    0 0.12cqw 0 #000;
+}
+
+/* A finger-sized target around each small key. */
+.keys button::after {
+  position: absolute;
+  inset: -12px -4px;
+  content: "";
+}
+
+.keys button:active {
+  translate: 0 0.12cqw;
+  box-shadow: inset 0 0.1cqw 0 rgb(255 255 255 / 8%);
+}
+
+.keys button:focus-visible {
+  outline: 2px solid var(--osd);
+  outline-offset: 2px;
+}
+
+.rocker {
+  display: flex;
+  gap: 0.16cqw;
+}
+
+.rocker button {
+  width: 4.4cqw;
+}
+
+.keys .wide {
+  width: 6.8cqw;
+}
+
+.lamp {
+  align-self: center;
+  width: 1.5cqw;
+  aspect-ratio: 1;
+  margin-bottom: 0.4cqw;
+  border-radius: 50%;
+  background: #3a1512;
+}
+
+.lamp[data-on="true"] {
+  background: #ff5a3c;
+  box-shadow: 0 0 0.8cqw rgb(255 90 60 / 70%);
+}
+
+/* Where the set meets the floor. */
+.floor {
+  position: absolute;
+  z-index: 0;
+  right: 2%;
+  bottom: -1.6cqw;
+  left: 2%;
+  height: 4cqw;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 38%);
+  filter: blur(1.6cqw);
+}

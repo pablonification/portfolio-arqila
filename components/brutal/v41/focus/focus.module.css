@@ -1,0 +1,609 @@
+/*
+  Version 4, Focus. One blue, heavy poster type that is out of focus until you
+  look at it, and photos printed as halftone dots: ink on the blue and the
+  paper, light on the black. Nothing is drawn to look like an object.
+*/
+.page {
+  --blue: #1230ff;
+  --ink: #0a0a0a;
+  --paper: #f3f3f0;
+  --pad: clamp(14px, 1.5vw, 24px);
+  /* Height of the navigation bar fixed to the top of the screen. */
+  --bar: clamp(44px, 3.5vw, 56px);
+  --select-ground: #fff;
+  --select-ink: #1230ff;
+  /* Set by the song while it plays: how hard the low end is hitting, 0 to 1. */
+  --beat: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.page a { color: inherit; }
+/* A link to a section stops just under the navigation bar. */
+.page [id] { scroll-margin-top: var(--bar); }
+.record [id] { scroll-margin-top: calc(var(--bar) + var(--pad)); }
+.page a:focus-visible, .page button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Small type set far apart across the full width, the way it sits on a poster. */
+.spread {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin: 0;
+}
+
+.head h2 { margin: 0; font: inherit; font-weight: 700; }
+
+/* The heavy condensed face every big word is set in. */
+.name, .claim, .workName, .title, .acts b, .wins b, .billing, .also b, .songWord, .links, .mail {
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* ---------- Halftone prints ---------- */
+
+.print { position: relative; }
+
+/* The photo itself stays out of sight: the dots are drawn from it. */
+.printPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+/* Where the dots cannot be drawn, the photo shows instead: its lights print white and its darks let the ground through. On paper it is the other way round. */
+.print[data-flat] { mix-blend-mode: screen; }
+.print[data-flat][data-black] { mix-blend-mode: multiply; }
+.print[data-flat] .printPhoto { opacity: 1; filter: grayscale(1) contrast(1.3) brightness(0.9); }
+.print[data-flat] .printDots { display: none; }
+
+.printDots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 540px;
+  padding: var(--bar) var(--pad) var(--pad);
+  overflow: clip;
+}
+
+.heroFoot { position: relative; z-index: 3; }
+
+.name {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  line-height: 0.76;
+  --fit-tracking: -0.012em;
+}
+
+.nameBox { height: 100%; }
+.tall { display: none; }
+
+/* The portrait, printed over the name: white dots for the lights, blue dots for the darks. */
+.portrait {
+  --dot: 6;
+  position: absolute;
+  z-index: 2;
+  right: 3vw;
+  bottom: -5%;
+  height: min(108%, 68vw);
+  aspect-ratio: 1048 / 1416;
+  pointer-events: none;
+}
+
+.heroFoot { align-items: center; }
+
+.heroPlay {
+  padding: 0.6em 0.85em;
+  border: 0;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.heroPlay:hover, .heroPlay[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.playLabel { display: flex; align-items: center; gap: 0.6em; }
+
+.playIcon {
+  flex: none;
+  width: 0.72em;
+  height: 0.8em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.playIcon[data-playing="true"] { clip-path: none; }
+
+/* ---------- Statement ---------- */
+
+/* A paper sheet in two inks: the portrait in black, the words in blue. */
+.statement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 37vw 3vw;
+  column-gap: 4vw;
+  padding: clamp(40px, 6vw, 96px) var(--pad) 0;
+  background: var(--paper);
+  color: var(--blue);
+}
+
+/* The blue goes down over the black like a second pass through the press: where they cross, both show. */
+.claim {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  margin: 0;
+  line-height: 0.8;
+  mix-blend-mode: multiply;
+  --fit-tracking: -0.012em;
+}
+
+/* The top of the portrait sits under the last line, so the skyline comes up through the letters. */
+.face {
+  --dot: 4.4;
+  grid-area: 2 / 2;
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  margin-top: -12.5vw;
+  pointer-events: none;
+}
+
+.notes {
+  display: flex;
+  grid-area: 2 / 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4em;
+  padding: clamp(28px, 4vw, 64px) 0 clamp(28px, 3.4vw, 56px);
+}
+
+.notes p { margin: 0; }
+
+.lede {
+  max-width: 21em;
+  font-size: clamp(21px, 2.75vw, 46px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 28ch)); gap: 2em; }
+.notes a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+.notes a:hover { color: var(--ink); }
+
+/* ---------- Work ---------- */
+
+.workSection {
+  position: relative;
+  padding: clamp(40px, 6vw, 96px) var(--pad) 17vw;
+  overflow: clip;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 41vw;
+  align-items: start;
+  gap: 2vw;
+  margin-top: clamp(20px, 3vw, 44px);
+}
+
+.works { margin: 0; padding: 0; list-style: none; }
+
+.work {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  gap: 1.6vw;
+  text-decoration: none;
+}
+
+/* On a wide screen the plate beside the list shows the picture and the words. */
+.work .workShot, .work .workInfo { display: none; }
+
+.workNo { padding-top: 0.5em; opacity: 0.6; }
+.work[data-on="true"] .workNo { opacity: 1; }
+
+/* Every name but the one in focus sits a little out of focus. */
+.workName {
+  font-size: 9vw;
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  opacity: 0.62;
+  filter: blur(0.02em);
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.work[data-on="true"] .workName { opacity: 1; filter: none; }
+
+.plate {
+  position: sticky;
+  top: calc(50svh - 19vw);
+  display: grid;
+  gap: 1.1em;
+  /* The plate runs off the right edge of the page. */
+  margin-right: calc(var(--pad) * -1);
+  text-decoration: none;
+}
+
+.plateShot { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
+.plateSheet { position: absolute; inset: 0; visibility: hidden; }
+.plateSheet[data-on="true"] { visibility: visible; }
+
+.plateInfo { display: grid; grid-template-columns: 5em minmax(0, 1fr); min-height: 6.6em; padding-right: var(--pad); }
+.plateNo { opacity: 0.6; }
+.plateInfo b, .workInfo b { display: block; font-weight: 700; }
+.plateInfo i { display: flex; align-items: center; gap: 0.5em; margin-top: 0.7em; font-style: normal; font-weight: 700; }
+.plate:hover i { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.workShot { position: relative; overflow: hidden; background: #fff; }
+
+/* ---------- Record ---------- */
+
+.record {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 96px) clamp(24px, 5vw, 80px);
+  padding: clamp(52px, 8vw, 128px) var(--pad) clamp(48px, 7vw, 110px);
+  overflow: clip;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/*
+  One star, cut across the line where the blue section ends and the paper one
+  starts: the top half is paper on blue, the bottom half is blue on paper.
+*/
+.seamStar {
+  position: absolute;
+  right: -3.5vw;
+  width: 26vw;
+  height: 25.22vw;
+  pointer-events: none;
+}
+
+.workSection .seamStar { bottom: -12.61vw; color: var(--paper); }
+.record .seamStar { top: -12.61vw; color: var(--blue); }
+
+.title {
+  margin: 0 0 clamp(18px, 2.4vw, 36px);
+  color: var(--blue);
+  font-size: clamp(54px, 8vw, 132px);
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+}
+
+/* Jobs, set the way a gig poster sets its line-up: who is on now in the big type, who was on before underneath. */
+.when { margin: 0 0 0.5em; color: var(--blue); font: inherit; font-weight: 700; }
+.acts + .when { margin-top: 1.8em; }
+.acts, .wins { margin: 0; padding: 0; list-style: none; }
+
+.acts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: 1.2em;
+  padding-bottom: 0.34em;
+}
+
+.acts b { font-size: clamp(40px, 5.7vw, 94px); line-height: 0.86; letter-spacing: -0.012em; white-space: nowrap; }
+.acts p { margin: 0; padding-bottom: 0.28em; font-weight: 600; text-align: right; }
+.acts i, .wins i { font-style: normal; font-weight: 500; opacity: 0.55; }
+.acts i { display: block; }
+.past { opacity: 0.6; }
+.past b { font-size: clamp(26px, 3.1vw, 52px); }
+.past p { padding-bottom: 0.1em; }
+
+.wins li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.8em;
+  padding-bottom: 1.05em;
+}
+
+.wins b { font-size: clamp(27px, 3.1vw, 52px); line-height: 0.9; }
+.wins span { grid-area: 2 / 2 / auto / -1; opacity: 0.72; }
+.mark { width: clamp(20px, 2.2vw, 36px); height: clamp(20px, 2.2vw, 36px); color: var(--blue); }
+
+.also, .stack { grid-column: 1 / -1; }
+.alsoHead { margin: 0 0 1.6em; opacity: 0.6; }
+
+/* The stack, set like the credits at the foot of a film poster. */
+.billing {
+  margin: 0;
+  font-size: clamp(30px, 4.5vw, 74px);
+  line-height: 0.98;
+  letter-spacing: -0.008em;
+}
+
+.billing div { padding-bottom: 0.08em; }
+
+.billing dt {
+  display: inline-block;
+  margin-right: 0.9em;
+  color: var(--blue);
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.23em;
+  font-stretch: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: 1.55em;
+}
+
+.billing dd { display: inline; margin: 0; white-space: nowrap; }
+
+/* A blue dot between one name and the next. */
+.billing dd::after {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin: 0 0.24em;
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
+  vertical-align: 0.26em;
+}
+
+.billing dd:last-child::after { width: 0.5em; background: none; }
+
+.also ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.also a { display: block; text-decoration: none; }
+
+.also b {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: clamp(30px, 3.6vw, 56px);
+  line-height: 0.9;
+}
+
+.also a:hover b { color: var(--blue); }
+.also span { display: block; max-width: 26ch; opacity: 0.72; }
+.also i { display: block; margin-top: 0.4em; color: var(--blue); font-style: normal; }
+
+/* ---------- Outside work ---------- */
+
+.off {
+  padding: var(--pad) var(--pad) clamp(40px, 6vw, 96px);
+  background: var(--ink);
+}
+
+/* Three prints edge to edge across the whole page, each on its own screen: coarse, fine, in between. */
+.wall {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1.02fr;
+  grid-template-rows: minmax(0, 1fr);
+  height: 47vw;
+  margin: var(--pad) calc(var(--pad) * -1) 0;
+}
+
+.wall > :nth-child(1) { --dot: 7.5; }
+.wall > :nth-child(2) { --dot: 3.6; }
+.wall > :nth-child(3) { --dot: 5.2; }
+
+/* The song's name cuts up into the bottom of the prints. */
+.offFoot {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: -7.5vw;
+}
+
+/* The notes always start below the prints, however many lines they run to. */
+.offFoot .song { align-self: start; }
+.offFoot .offNotes { padding-top: 9vw; }
+
+.song {
+  display: grid;
+  gap: 1.1em;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.songWord { display: block; line-height: 0.8; --fit-tracking: -0.012em; }
+.song:hover .songWord, .song[aria-pressed="true"] .songWord { color: var(--blue); }
+
+/* Dots that grow with the song. */
+.meter { display: flex; align-items: center; gap: 0.22em; }
+.meter i { flex: none; width: 0.62em; height: 0.62em; border-radius: 50%; background: currentColor; scale: 0.22; }
+
+/* One row of a halftone screen, the width of the page. */
+.levels { gap: 0; margin-top: clamp(20px, 2.6vw, 40px); color: var(--blue); }
+.levels i { flex: 1; width: auto; height: auto; aspect-ratio: 1; }
+
+.offNotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2em;
+  align-items: start;
+}
+
+.offNotes p { max-width: 32ch; margin: 0; }
+
+/* The strip that follows you down the page while the song is on. */
+.now {
+  position: fixed;
+  z-index: 70;
+  right: var(--pad);
+  bottom: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.7em 0.9em;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  translate: 0 calc(100% + 2 * var(--pad));
+  visibility: hidden;
+  transition: translate 0.3s ease, visibility 0s 0.3s;
+}
+
+.now[data-on="true"] { translate: 0 0; visibility: visible; transition-delay: 0s; }
+.now:hover { background: #fff; color: var(--blue); }
+
+/* The stars and the dots in the stack keep time with the song, and the print grain starts to run like film. */
+.page[data-song="on"] .mark { scale: calc(1 + var(--beat) * 0.4); }
+.page[data-song="on"] .seamStar { scale: calc(1 + var(--beat) * 0.1); }
+.page[data-song="on"] .billing dd::after { scale: calc(1 + var(--beat) * 0.9); }
+.page[data-song="on"] .grain { inset: -120px; animation: run 0.48s steps(1) infinite; }
+
+@keyframes run {
+  0% { translate: 0 0; }
+  25% { translate: -70px 40px; }
+  50% { translate: 50px -90px; }
+  75% { translate: -40px -60px; }
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  padding: var(--pad);
+  overflow: clip;
+}
+
+.contact .head, .mail { grid-column: 1 / -1; }
+
+/* Everywhere else he can be found, stacked above the address. */
+.links {
+  display: grid;
+  grid-area: 2 / 1;
+  align-self: end;
+  justify-items: start;
+  margin: 0;
+  padding-bottom: 2.6vw;
+  font-size: clamp(34px, 4.5vw, 74px);
+  line-height: 0.88;
+  letter-spacing: -0.012em;
+}
+
+.links a { opacity: 0.62; text-decoration: none; }
+.links a:hover, .links a:focus-visible { opacity: 1; }
+
+/* The last print, like the first, in white dots on the blue. He stands on the address. */
+.figure {
+  --dot: 5;
+  grid-area: 2 / 2;
+  width: 36vw;
+  min-height: 46vw;
+  margin: 0 7vw -1.6vw 0;
+  pointer-events: none;
+}
+
+.mail {
+  display: grid;
+  line-height: 0.9;
+  text-decoration: none;
+  --fit-tracking: -0.012em;
+}
+
+.mailBox { height: 15vw; }
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .wide { display: none; }
+  .tall { display: block; }
+
+  .name { padding-bottom: 24svh; }
+  .portrait { --dot: 3.5; right: -9vw; height: 52svh; }
+  .heroFoot { flex-direction: column; align-items: flex-start; gap: 0; }
+  .heroPlay { margin-top: 0.9em; }
+
+  .statement { grid-template-columns: minmax(0, 1fr); }
+  .face { --dot: 3.2; grid-area: auto; width: 76vw; margin: -27vw calc(var(--pad) * -1) 0 auto; }
+  .notes { grid-area: auto; }
+  .facts, .offNotes { grid-template-columns: 1fr; gap: 1.2em; }
+
+  .workSection { padding-bottom: 30vw; }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .plate { display: none; }
+  .work { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 28px; }
+  .work .workShot, .work .workInfo { display: block; }
+  .workNo { display: none; }
+  .workName { font-size: 15vw; }
+  .workShot { height: 46vw; }
+
+  .seamStar { right: -9vw; width: 48vw; height: 46.56vw; }
+  .workSection .seamStar { bottom: -23.28vw; }
+  .record .seamStar { top: -23.28vw; }
+  .record { grid-template-columns: minmax(0, 1fr); padding-top: 30vw; }
+  .title { font-size: 17vw; }
+  .acts li { grid-template-columns: minmax(0, 1fr); padding-bottom: 0.7em; }
+  .acts b { font-size: 13.4vw; }
+  .acts p, .past p { padding: 0.2em 0 0; text-align: left; }
+  .acts i { display: inline; }
+  .acts i::before { content: ", "; }
+  .past b { font-size: 9vw; }
+  .wins b { font-size: 8.6vw; }
+  .also ul { grid-template-columns: 1fr 1fr; }
+  .billing { font-size: 9.6vw; }
+  .billing dt { font-size: 13px; vertical-align: 1.2em; }
+
+  .wall { grid-template-columns: 1fr 1fr; grid-template-rows: 78vw 92vw; height: auto; }
+  .wall > :nth-child(1) { --dot: 5; grid-column: 1 / -1; }
+  .wall > :nth-child(2) { --dot: 2.8; }
+  .wall > :nth-child(3) { --dot: 3.8; }
+  .offFoot { grid-template-columns: minmax(0, 1fr); margin-top: -15vw; }
+  .offFoot .offNotes { padding-top: 0; }
+  .levels i:nth-child(even) { display: none; }
+
+  .contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .figure { --dot: 3.4; grid-area: auto; justify-self: end; width: 74vw; min-height: 96vw; margin: 0 2vw 0 0; }
+  .links { grid-area: auto; padding: 0 0 5vw; font-size: 11.6vw; }
+  .mailBox { height: 26vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workName, .now { transition: none; }
+  .page[data-song="on"] .mark, .page[data-song="on"] .seamStar, .page[data-song="on"] .billing dd::after { scale: none; }
+  .page[data-song="on"] .grain { inset: 0; animation: none; }
+}

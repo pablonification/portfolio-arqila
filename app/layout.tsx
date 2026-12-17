@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import NavBar from "@/components/NavBar";
-import Footer from "@/components/Footer";
-import DynamicGradient from "@/components/DynamicGradient";
 import "./type.css";
 import { BORING_BOOT_SCRIPT } from "@/lib/boring-mode";
 import BoringFavicon from "@/components/BoringFavicon";
@@ -11,6 +8,8 @@ import BoringFavicon from "@/components/BoringFavicon";
 const geist = localFont({ src: "./fonts/geist.woff2", variable: "--font-geist", weight: "100 900", display: "swap", preload: false, fallback: ["Arial"] });
 // Archivo, black weight only, with its width range: the big name and titles use the narrowest cut.
 const archivo = localFont({ src: "./fonts/archivo.woff2", variable: "--font-archivo", weight: "900", display: "swap", fallback: ["Arial Narrow", "Arial"], declarations: [{ prop: "font-stretch", value: "62% 125%" }] });
+// Hanken Grotesk, black weight only: the big poster type on /v/4 and its case studies.
+const hanken = localFont({ src: "./fonts/hanken-grotesk-black.woff2", variable: "--font-hanken", weight: "900", display: "swap", preload: false, fallback: ["Helvetica Neue", "Arial"], adjustFontFallback: false });
 // Instrument Serif italic, for the small serif accents.
 const instrument = localFont({ src: "./fonts/instrument-italic.woff2", variable: "--font-instrument", weight: "400", style: "italic", display: "swap", preload: false, fallback: ["Georgia"] });
 // Caveat is trimmed to regular weight and basic English characters.
@@ -74,16 +73,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={[geist, archivo, instrument, caveat].map((font) => font.variable).join(" ")}>
+    <html lang="en" suppressHydrationWarning className={[geist, archivo, hanken, instrument, caveat].map((font) => font.variable).join(" ")}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: BORING_BOOT_SCRIPT }} />
         <BoringFavicon />
-        <DynamicGradient />
-        <div className="site-content relative z-0 min-h-[100dvh] overflow-x-clip">
-          <NavBar />
-          <main>{children}</main>
-          <Footer />
-        </div>
+        {children}
       </body>
     </html>
   );

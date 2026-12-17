@@ -1,0 +1,24 @@
+/*
+  The three brutalist versions each paint the whole document one flat colour.
+  The version's root element carries `data-brutal`, and the document follows it,
+  so the colour also fills the phone's notch and the overscroll area.
+*/
+html:has([data-brutal]) {
+  background: var(--brutal-ground, #fff) !important;
+  scroll-behavior: auto;
+}
+
+html:has([data-brutal="paper"]) { --brutal-ground: #f2f1ec; }
+html:has([data-brutal="signal"]) { --brutal-ground: #e3e2de; }
+html:has([data-brutal="live"]) { --brutal-ground: #0a0a0a; }
+html:has([data-brutal="focus"]) { --brutal-ground: #1230ff; }
+/* While version 4's song plays, its blue sheets are black, the first and the last one included, so what shows past either end of the page is black too. */
+html:has([data-brutal="focus"][data-inks="swapped"]) { --brutal-ground: #0a0a0a; }
+html:has([data-brutal="board"]) { --brutal-ground: #0a0a0a; }
+html:has([data-brutal="grain"]) { --brutal-ground: #060606; }
+html:has([data-brutal="window"]) { --brutal-ground: #1230ff; }
+html:has([data-brutal="riso"]) { --brutal-ground: #f3f3f0; }
+html:has([data-brutal="cut"]) { --brutal-ground: #1230ff; }
+html:has([data-brutal="case"]) { --brutal-ground: #1230ff; }
+
+[data-brutal] ::selection { background: var(--select-ground, #000); color: var(--select-ink, #fff); }

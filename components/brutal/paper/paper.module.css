@@ -1,0 +1,632 @@
+/*
+  Version 1, Paper.
+  White paper, black ink, one red star. Two typefaces: Archivo Black for
+  anything shouted, JetBrains Mono for everything said.
+*/
+.page {
+  --ink: #0b0b0b;
+  --paper: #f2f1ec;
+  --red: #ff2a12;
+  --pad: clamp(16px, 2vw, 28px);
+  --rule: 2px;
+  --star: clamp(22px, 2.3vw, 34px);
+  --bar: clamp(26px, 4.6vh, 44px);
+  --select-ground: var(--red);
+  --select-ink: var(--ink);
+
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* ---------- Hero: his poster, with the name where "YE" was ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 7.5vw;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--pad) clamp(24px, 4vw, 64px);
+  height: max(100svh, 600px);
+  padding: var(--pad) var(--pad) calc(var(--bar) + var(--pad));
+  overflow: clip;
+}
+
+.topRow,
+.bottomRow {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 800;
+}
+
+.corner {
+  flex: none;
+  width: var(--star);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(14px, 3.2vw, 48px);
+}
+
+.nav a {
+  padding: 2px 4px;
+}
+
+.nav a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bigStar {
+  position: absolute;
+  z-index: 0;
+  top: -4vw;
+  right: -9vw;
+  width: 37vw;
+  color: var(--red);
+}
+
+.lockup {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--pad);
+}
+
+.says {
+  max-width: 22ch;
+  font-weight: 800;
+}
+
+.name {
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-weight: 900;
+  font-stretch: 100%;
+  --fit-tracking: -0.065em;
+  line-height: 0.79;
+}
+
+.portrait {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1048 / 1416;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  text-align: center;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bar);
+  background: var(--red);
+}
+
+/* ---------- Sections: ruled like a ledger ---------- */
+
+.section {
+  padding: 0 var(--pad) clamp(56px, 8vw, 120px);
+}
+
+.section:first-child {
+  padding-top: clamp(40px, 6vw, 88px);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: var(--rule) solid var(--ink);
+  font-weight: 800;
+}
+
+.head h2 {
+  font: inherit;
+}
+
+.out {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.out:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 6vw, 72px) var(--pad);
+}
+
+.mark {
+  display: inline-block;
+  width: 0.9em;
+  margin-right: 0.45em;
+  color: var(--red);
+  vertical-align: -0.08em;
+}
+
+/* ---------- Work index ---------- */
+
+.index {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--pad);
+  border-top: var(--rule) solid var(--ink);
+}
+
+.preview {
+  position: sticky;
+  top: var(--pad);
+  align-self: start;
+  padding-top: var(--pad);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: var(--rule) solid var(--ink);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.frame img[data-on="true"] {
+  visibility: visible;
+}
+
+.note {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+  font-weight: 800;
+}
+
+.rows li + li {
+  border-top: 1px solid var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3.2ch minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding: 14px 10px 16px;
+}
+
+.row:hover,
+.row:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.num {
+  padding-top: 0.5em;
+  font-weight: 800;
+}
+
+.num .mark {
+  width: 1.1em;
+  margin: 0;
+}
+
+.title {
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-size: clamp(2.3rem, 5.4vw, 5.6rem);
+  font-weight: 900;
+  font-stretch: 100%;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+}
+
+.blurb {
+  grid-column: 2;
+  max-width: 44ch;
+  padding-top: 8px;
+  text-transform: none;
+}
+
+.shot {
+  display: none;
+}
+
+/* ---------- Ledgers: awards, builds, experience ---------- */
+
+.ledger {
+  border-top: 1px solid var(--ink);
+}
+
+.ledger > li {
+  border-bottom: 1px solid var(--ink);
+}
+
+.award,
+.job {
+  display: grid;
+  grid-template-columns: 11ch minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 12px 0;
+}
+
+.job .when {
+  grid-row: span 2;
+}
+
+.what b,
+.role {
+  display: block;
+  font-weight: 800;
+}
+
+.what {
+  text-transform: none;
+}
+
+.what b {
+  text-transform: uppercase;
+}
+
+.by {
+  grid-column: 2;
+  opacity: 0.62;
+  text-transform: none;
+}
+
+
+
+.now {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.at {
+  grid-column: 2;
+  text-transform: none;
+}
+
+/* The four competition builds: one band, split by rules. */
+.builds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(40px, 6vw, 88px);
+  border-top: var(--rule) solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.builds li + li {
+  border-left: 1px solid var(--ink);
+}
+
+.builds a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 16px;
+  text-transform: none;
+}
+
+.builds li:first-child a {
+  padding-left: 0;
+}
+
+.builds a:hover {
+  background: var(--ink);
+  color: var(--paper);
+  padding-left: 14px;
+}
+
+.builds b {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  font-weight: 900;
+  font-stretch: 100%;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.builds .result {
+  margin-top: auto;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ---------- About ---------- */
+
+.statement {
+  max-width: 21ch;
+  padding: clamp(28px, 4vw, 56px) 0;
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-size: clamp(2rem, 5.2vw, 5.2rem);
+  font-weight: 900;
+  font-stretch: 100%;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+/* A contact sheet: every frame the same height, numbered, nothing else. */
+.sheet {
+  display: flex;
+  gap: 6px;
+  margin-bottom: clamp(56px, 8vw, 120px);
+}
+
+.sheet::-webkit-scrollbar {
+  display: none;
+}
+
+.sheet li {
+  position: relative;
+  /* Each frame grows by its own shape (set inline), so all six share one height. */
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.sheet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sheet span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 2px 6px;
+  background: var(--paper);
+  font-weight: 800;
+}
+
+.films {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: var(--pad);
+  border-top: 1px solid var(--ink);
+}
+
+.films img {
+  width: 100%;
+  height: auto;
+}
+
+.play {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 18px;
+  padding: var(--pad) 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.play:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.playIcon {
+  grid-row: span 2;
+  width: clamp(56px, 6vw, 84px);
+  aspect-ratio: 1;
+  margin-left: 6px;
+  background: var(--red);
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+
+.playIcon[data-playing="true"] {
+  clip-path: polygon(8% 0, 38% 0, 38% 100%, 62% 100%, 62% 0, 92% 0, 92% 100%, 8% 100%);
+}
+
+.song {
+  align-self: end;
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-size: clamp(1.6rem, 3.4vw, 3.2rem);
+  font-weight: 900;
+  font-stretch: 100%;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+.artist {
+  align-self: start;
+  font-weight: 800;
+}
+
+/* ---------- Contact: the email, edge to edge ---------- */
+
+.contact {
+  position: relative;
+  padding: 0 var(--pad) calc(var(--bar) * 2 + var(--pad));
+}
+
+.email {
+  display: block;
+  padding: clamp(20px, 3vw, 44px) 0 clamp(16px, 2.4vw, 36px);
+  border-top: var(--rule) solid var(--ink);
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-weight: 900;
+  font-stretch: 100%;
+  --fit-tracking: -0.065em;
+  line-height: 0.8;
+}
+
+.email:hover {
+  color: var(--red);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px clamp(12px, 2.6vw, 40px);
+}
+
+.links a {
+  padding: 2px 4px;
+}
+
+.links a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contact .bar {
+  height: calc(var(--bar) * 2);
+}
+
+/* ---------- Narrow screens: one column, the poster stood upright ---------- */
+
+@media (max-width: 799px) {
+  .page {
+    font-size: 13px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    height: auto;
+    min-height: 100svh;
+    align-content: space-between;
+  }
+
+  .bigStar {
+    top: 2vw;
+    right: -24vw;
+    width: 74vw;
+  }
+
+  .portrait {
+    order: 1;
+    width: 66vw;
+    height: auto;
+    justify-self: center;
+  }
+
+  .lockup {
+    order: 2;
+  }
+
+  .bottomRow {
+    order: 3;
+  }
+
+  .says {
+    max-width: none;
+  }
+
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview {
+    display: none;
+  }
+
+  .row {
+    padding-inline: 0;
+  }
+
+  .row:hover,
+  .row:focus-visible {
+    background: none;
+    color: inherit;
+  }
+
+  .shot {
+    display: block;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+    margin-top: 12px;
+    border: var(--rule) solid var(--ink);
+    overflow: hidden;
+  }
+
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .builds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .builds li + li {
+    border-top: 1px solid var(--ink);
+    border-left: 0;
+  }
+
+  .builds a,
+  .builds a:hover {
+    padding-inline: 0;
+  }
+
+  .sheet {
+    flex-wrap: wrap;
+  }
+
+  .sheet li {
+    flex-basis: 28%;
+  }
+
+  .films {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
