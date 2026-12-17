@@ -1,0 +1,410 @@
+/*
+  A case study, in the language of version 4. Three grounds, each with one job:
+  blue is the poster (the name, and a photo of the product printed as halftone
+  dots that cut into it), paper is for reading (ink text, blue headlines), and
+  black is where the product is shown as it is, in full colour, lifted above
+  the print grain so every screenshot stays sharp.
+*/
+.page {
+  --blue: #1230ff;
+  --ink: #0a0a0a;
+  --paper: #f3f3f0;
+  --pad: clamp(14px, 1.5vw, 24px);
+  /* Height of the navigation bar fixed to the top of the screen. */
+  --bar: clamp(44px, 3.5vw, 56px);
+  --gap: clamp(40px, 6vw, 96px);
+  --select-ground: #fff;
+  --select-ink: #1230ff;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.page a { color: inherit; }
+.page a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Small type set far apart across the full width, the way it sits on a poster. */
+.spread {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em 1.2em;
+}
+
+.bar a { text-decoration: none; white-space: nowrap; }
+.bar a:hover, .bar a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+.count { opacity: 0.6; white-space: nowrap; }
+.head h2 { margin: 0; font: inherit; font-weight: 700; }
+
+.arrow {
+  display: inline-block;
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: square;
+}
+
+/* The heavy condensed face every big word is set in. */
+.name, .nextName, .title, .statement, .numbers b, .steps b {
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.tall { display: none; }
+
+/* ---------- Cover ---------- */
+
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 560px;
+  padding: var(--bar) var(--pad) var(--pad);
+  overflow: clip;
+}
+
+/*
+  Counterchange. The cover is built in black and white: white name, white dots.
+  The dots are laid over the name with `difference`, so a dot that lands on a
+  letter turns dark and a dot on the ground stays white. Then one sheet of blue
+  is screened over the lot, which turns every dark part blue. The photo reads
+  as white on blue outside the letters and blue on white inside them, and the
+  letters never lose their edge.
+*/
+.cover, .next { isolation: isolate; background: #000; }
+
+.tint {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: var(--blue);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.bar, .what, .foot, .nextWhat, .next .head { position: relative; z-index: 4; }
+
+/* What the project is, said once, large enough to read from across the room. */
+.what, .nextWhat {
+  max-width: 15em;
+  font-size: clamp(21px, 2.7vw, 46px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.what { order: 1; margin-top: clamp(24px, 4.4vw, 72px); }
+
+/* The name stands on the bottom edge and takes whatever height is left. */
+.name, .nextName {
+  display: grid;
+  flex: 1;
+  order: 2;
+  min-height: 0;
+  margin: 0;
+  line-height: 0.76;
+  --fit-tracking: -0.012em;
+}
+
+.name .nameBox, .nextName .nameBox { height: 100%; align-items: end; }
+.name .nameBox > div, .nextName .nameBox > div { transform-origin: 50% 100%; }
+
+/* The product, printed over the name in dots. */
+.print {
+  --dot: var(--d);
+  position: absolute;
+  z-index: 2;
+  mix-blend-mode: difference;
+  right: var(--r);
+  bottom: var(--b);
+  height: var(--h);
+  aspect-ratio: var(--a);
+  pointer-events: none;
+}
+
+.printFill { width: 100%; height: 100%; }
+
+.foot { order: 3; align-items: center; margin-top: clamp(10px, 1.2vw, 18px); }
+.go { display: flex; gap: 0.5em; }
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em 0.85em;
+  background: #fff;
+  color: var(--blue) !important;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover, .button:focus-visible { background: var(--ink); color: #fff !important; }
+
+/* ---------- Summary sheet ---------- */
+
+.sheet, .problem {
+  padding: var(--pad) var(--pad) var(--gap);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sheet .head, .problem .head { color: var(--blue); }
+
+/* Each number is as wide as it needs to be, and the three run from edge to edge. */
+.numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(16px, 2vw, 32px);
+  margin-top: clamp(28px, 4vw, 64px);
+  color: var(--blue);
+}
+
+.numbers b {
+  display: block;
+  font-size: clamp(72px, 12.4vw, 216px);
+  line-height: 0.78;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+
+.numbers span { display: block; max-width: 18ch; margin-top: 1.5em; color: var(--ink); font-weight: 700; }
+
+.sheetGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: var(--gap);
+}
+
+.summary, .lead {
+  max-width: 24em;
+  font-size: clamp(20px, 2.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.summary { color: var(--blue); }
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 0.9em;
+  padding: 0.42em 0;
+}
+
+.facts dt { opacity: 0.55; }
+.facts dd { font-weight: 700; }
+.facts a { display: inline-flex; align-items: center; gap: 0.45em; margin-right: 1.4em; color: var(--blue); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+.facts a:hover { color: var(--ink); }
+
+/* ---------- Clean pictures ---------- */
+
+.plate, .product { background: var(--ink); color: #fff; }
+.plate { padding: var(--pad); }
+
+/* Lifted above the grain: a screenshot is a screen, not a print. */
+.figure { position: relative; z-index: 61; }
+
+.clean {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure figcaption {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  padding-top: 0.8em;
+}
+
+.figure figcaption span { opacity: 0.6; }
+
+/* ---------- Words ---------- */
+
+.title {
+  margin: 0;
+  color: var(--blue);
+  font-size: clamp(54px, 8vw, 132px);
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+}
+
+/* The problem, said as a headline. */
+.statement {
+  margin-top: clamp(28px, 4vw, 64px);
+  color: var(--blue);
+  font-size: clamp(40px, 6.5vw, 112px);
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 32ch));
+  gap: 2em;
+  margin-top: clamp(28px, 4vw, 64px);
+  /* Lined up with the right-hand column of the sections around it. */
+  margin-left: calc((100% - clamp(24px, 4vw, 64px)) * 0.4444 + clamp(24px, 4vw, 64px));
+}
+
+.work { padding: var(--gap) var(--pad); background: var(--paper); color: var(--ink); }
+
+.workHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2em;
+}
+
+.workHead p { max-width: 44ch; padding-bottom: 0.5em; font-weight: 700; text-align: right; }
+.workHead span { font-weight: 500; opacity: 0.55; }
+
+/* What was built, as a list set large enough to be read, not skimmed past. */
+.built {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 64px);
+  margin-top: clamp(24px, 3vw, 48px);
+  font-size: clamp(16px, 1.5vw, 24px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+}
+
+.built li {
+  display: grid;
+  grid-template-columns: 1.1em minmax(0, 40ch);
+  align-items: baseline;
+  gap: 0.7em;
+  padding: 0.55em 0;
+}
+
+/* A blue square in front of each thing built, as on the home page's list of jobs. */
+.built li::before {
+  width: 0.6em;
+  height: 0.6em;
+  align-self: start;
+  justify-self: center;
+  margin-top: 0.34em;
+  background: var(--blue);
+  content: "";
+}
+
+/* ---------- The product ---------- */
+
+.product { padding: var(--gap) var(--pad) var(--pad); }
+.product .title { color: #fff; }
+
+.productGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+  padding-bottom: var(--gap);
+}
+
+.aside { display: grid; gap: clamp(20px, 2.6vw, 40px); }
+/* The words wait at the top of the screen while a long page scrolls past them. */
+.aside { position: sticky; top: calc(var(--bar) + var(--pad)); }
+.note { max-width: 30ch; opacity: 0.72; }
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  padding: 0.5em 0;
+}
+
+.steps span { padding-top: 0.5em; opacity: 0.6; }
+
+.steps b {
+  font-size: clamp(28px, 3.5vw, 56px);
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+}
+
+.steps p { grid-column: 2; max-width: 36ch; margin-top: 0.3em; opacity: 0.72; }
+
+.main { display: grid; gap: clamp(24px, 3vw, 48px); }
+/* A long page is never shown wider than its file, so its small type stays sharp. */
+.productGrid[data-tall] .main { justify-self: end; width: 100%; max-width: 720px; }
+.wideFigure { margin-bottom: clamp(24px, 3vw, 48px); }
+
+/* Two more pictures to close, side by side and not the same size. */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(16px, 3vw, 48px);
+  padding: 0 6vw clamp(24px, 3vw, 48px);
+}
+
+/* ---------- Next ---------- */
+
+/* Built like the cover it leads to, so following the link changes almost nothing but the address. */
+.next {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 560px;
+  padding: var(--pad);
+  overflow: clip;
+}
+
+.nextWhat { order: 1; margin-top: clamp(24px, 4.4vw, 72px); pointer-events: none; }
+.nextName { text-decoration: none; }
+.next .bar { order: 3; margin-top: clamp(10px, 1.2vw, 18px); }
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .wide { display: none; }
+  .tall { display: block; }
+  .barExtra { display: none; }
+  .bar { font-size: 13px; }
+
+  .what, .nextWhat { max-width: 14em; margin-top: 22px; }
+  .name, .nextName { margin-top: 10px; }
+
+  .print {
+    --dot: var(--td);
+    right: var(--tr);
+    bottom: var(--tb);
+    height: var(--th);
+    aspect-ratio: var(--ta);
+  }
+
+  .foot { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 12px; }
+  .go { flex-wrap: wrap; margin-top: 0.9em; }
+
+  .numbers b { font-size: 31vw; }
+  .numbers span { max-width: none; margin-top: 0.5em; }
+  .numbers { display: grid; }
+  .sheetGrid, .productGrid, .columns, .cards, .built { grid-template-columns: minmax(0, 1fr); }
+  .cards { padding-inline: 0; }
+  .workHead { display: block; }
+  .workHead p { padding: 0.8em 0 0; text-align: left; }
+  .columns { gap: 1.2em; margin-left: 0; }
+  .statement { font-size: 12.4vw; }
+  .title { font-size: 17vw; }
+  .aside { position: static; }
+  .steps b { font-size: 10.5vw; }
+  .figure figcaption { grid-template-columns: 4.2em minmax(0, 1fr); }
+
+  .next .bar { flex-wrap: wrap; justify-content: flex-start; }
+}

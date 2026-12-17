@@ -1,0 +1,22 @@
+/* A logo sized by the type beside it. */
+.mark {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+/* No logo to show: a plain square of the same ink, a little smaller so it weighs the same. */
+.blank {
+  background: currentColor;
+  scale: 0.62;
+}
+
+/* A project logo: the file only says where the ink goes. */
+.logo {
+  display: block;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}

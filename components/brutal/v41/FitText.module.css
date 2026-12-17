@@ -1,0 +1,15 @@
+.box {
+  display: block;
+  container-type: inline-size;
+}
+
+.line {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: top;
+  /* Set here, on the element that carries the fitted size, so `em` means that size. */
+  letter-spacing: var(--fit-tracking, 0em);
+  /* Tight tracking pulls in the space after the last letter too. Give it back,
+     so the last letter ends on the edge instead of hanging over it. */
+  padding-inline-end: calc(var(--fit-tracking, 0em) * -1);
+}

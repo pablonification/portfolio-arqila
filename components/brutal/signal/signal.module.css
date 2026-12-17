@@ -1,0 +1,392 @@
+/*
+  Version 2, Signal.
+  Grey paper and one blue ink, nothing else. The only object on the page is
+  a television. Type is one bold grotesque, set tight, all in capitals.
+*/
+.page {
+  --ground: #e3e2de;
+  --blue: #1a3fe6;
+  --pad: clamp(16px, 2.4vw, 36px);
+  --select-ground: var(--blue);
+  --select-ink: #fff;
+
+  min-height: 100svh;
+  background: var(--ground);
+  color: var(--blue);
+  font-family: var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.page a:hover {
+  background: var(--blue);
+  color: var(--ground);
+}
+
+/* ---------- Hero: the set, and two lines under it ---------- */
+
+.hero {
+  display: grid;
+  min-height: max(100svh, 620px);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  justify-items: center;
+  gap: clamp(14px, 2.4vh, 28px);
+  padding: var(--pad);
+}
+
+.top {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.top a {
+  justify-self: start;
+  padding: 2px 4px;
+}
+
+.top a:last-child {
+  justify-self: end;
+}
+
+.logo {
+  width: clamp(26px, 2.6vw, 38px);
+}
+
+/* As wide as the height allows: the set is 800 wide for every 655 tall. */
+.set {
+  display: grid;
+  width: min(100%, 860px, (100svh - 250px) * 1.19);
+  align-self: center;
+  place-items: center;
+}
+
+.thesis {
+  width: min(100%, 860px, (100svh - 250px) * 1.19);
+  font-size: clamp(11px, 1.45vw, 19px);
+  letter-spacing: 0.01em;
+}
+
+.thesis span {
+  display: block;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.handle {
+  padding: 0 6px;
+  font-size: clamp(20px, 2.2vw, 30px);
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: clamp(56px, 9vw, 140px) var(--pad) 0;
+}
+
+.title {
+  padding-bottom: clamp(20px, 3vw, 44px);
+  font-size: 10.4vw;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+  white-space: nowrap;
+}
+
+/* ---------- The wall of sets ---------- */
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 60px) clamp(12px, 2vw, 28px);
+}
+
+.unit {
+  display: grid;
+  gap: 4px;
+  container-type: inline-size;
+}
+
+.page .unit:hover {
+  background: none;
+  color: var(--blue);
+}
+
+.box {
+  display: block;
+  margin-bottom: 10px;
+  padding: 3.6cqw 3.6cqw 0;
+  border-radius: 2.4cqw;
+  background: linear-gradient(to bottom, #40403e 0, #2a2a29 1.6cqw, #1d1d1c 100%);
+}
+
+.recess {
+  display: block;
+  padding: 2.4cqw;
+  border-radius: 3.4cqw;
+  background: #0c0c0c;
+}
+
+/* Off air, every screen is the same blue. Point at one and it comes on in colour. */
+.screen {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 6cqw / 7cqw;
+  background: var(--blue);
+  overflow: hidden;
+}
+
+.screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.25);
+  mix-blend-mode: screen;
+}
+
+.screen::after {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(to bottom, rgb(0 0 30 / 20%) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(0 0 20 / 45%) 100%);
+  content: "";
+}
+
+.number {
+  position: absolute;
+  z-index: 1;
+  top: 5cqw;
+  left: 6cqw;
+  color: #5dff8f;
+  font-family: var(--font-osd), ui-monospace, monospace;
+  font-size: max(5.4cqw, 14px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 6px rgb(93 255 143 / 70%);
+  visibility: hidden;
+}
+
+.strip {
+  display: flex;
+  height: 8cqw;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.4cqw;
+  padding: 0 1.4cqw 0.6cqw;
+}
+
+.strip i {
+  width: 5cqw;
+  height: 2.4cqw;
+  background: #0c0c0c;
+}
+
+.strip i:last-child {
+  width: 2cqw;
+  height: 2cqw;
+  margin-left: 2cqw;
+  border-radius: 50%;
+  background: #3a1512;
+}
+
+.unit:hover .screen img,
+.unit:focus-visible .screen img {
+  filter: saturate(1.1);
+  mix-blend-mode: normal;
+}
+
+.unit:hover .number,
+.unit:focus-visible .number {
+  visibility: visible;
+}
+
+.unit:hover .strip i:last-child,
+.unit:focus-visible .strip i:last-child {
+  background: #ff5a3c;
+}
+
+/* A phone has no pointer to hover with, so every set is simply on. */
+@media (hover: none) {
+  .screen img {
+    filter: saturate(1.1);
+    mix-blend-mode: normal;
+  }
+
+  .strip i:last-child {
+    background: #ff5a3c;
+  }
+}
+
+.unitName {
+  font-size: clamp(1.15rem, 2.3vw, 2.1rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.unitWhat {
+  max-width: 34ch;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.unitRole {
+  padding-top: 4px;
+  font-size: 0.8125rem;
+}
+
+/* ---------- Credits ---------- */
+
+.credits {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.credits h3 {
+  padding: clamp(36px, 5vw, 64px) 0 14px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.credits dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(14px, 2.4vw, 32px);
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+.credits dt {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.credits dd {
+  font-size: clamp(1.05rem, 1.9vw, 1.65rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.credits dd small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.credits dd a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+}
+
+.films {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 14px);
+}
+
+/* Posters printed in the page's one ink. */
+.films li {
+  background: var(--blue);
+}
+
+.films img {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: screen;
+}
+
+.films li:hover img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+@media (hover: none) {
+  .films img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
+
+.resume {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.25em;
+  margin: clamp(40px, 6vw, 72px) auto 0;
+  padding: 0 6px;
+  font-size: clamp(1.05rem, 1.9vw, 1.65rem);
+  letter-spacing: -0.045em;
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  padding: clamp(72px, 11vw, 170px) var(--pad) clamp(28px, 4vw, 56px);
+}
+
+.email {
+  --fit-tracking: -0.06em;
+  display: block;
+  line-height: 0.9;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-top: clamp(14px, 2vw, 28px);
+}
+
+.links a {
+  padding: 0 4px;
+}
+
+@media (max-width: 799px) {
+  .page {
+    font-size: 14px;
+  }
+
+  .set,
+  .thesis {
+    width: 100%;
+  }
+
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .unitWhat {
+    display: none;
+  }
+
+  .films {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .credits dt,
+  .credits dd small,
+  .credits h3 {
+    font-size: 0.6875rem;
+  }
+}

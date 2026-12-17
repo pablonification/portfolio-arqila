@@ -35,7 +35,8 @@
     ".next/types/**/*.ts",
     "app/layout.jsx",
     "app/page.jsx",
-    ".next-preview/types/**/*.ts"
+    ".next-preview/types/**/*.ts",
+    ".next-ship/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

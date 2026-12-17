@@ -1,0 +1,758 @@
+/*
+  Version 4, Focus. One blue, heavy poster type that is out of focus until you
+  look at it, and photos printed as halftone dots: ink on the blue and the
+  paper, light on the black. Nothing is drawn to look like an object.
+*/
+.page {
+  --blue: #1230ff;
+  --ink: #0a0a0a;
+  --paper: #f3f3f0;
+  --pad: clamp(14px, 1.5vw, 24px);
+  /* Height of the navigation bar fixed to the top of the screen. */
+  --bar: clamp(44px, 3.5vw, 56px);
+  --select-ground: #fff;
+  --select-ink: #1230ff;
+  /* The heavy face every big word is set in, Hanken Grotesk Black, and how tightly it is packed. */
+  --display: var(--font-hanken), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --track: -0.03em;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+/*
+  While the song plays, the two inks trade places: every blue sheet is printed
+  black and the black ones blue, and on the paper the blue type goes black and
+  the black type blue. Nothing else changes, so every rule below still holds.
+*/
+.page[data-inks="swapped"] {
+  --blue: #0a0a0a;
+  --ink: #1230ff;
+  --select-ink: #0a0a0a;
+}
+
+/* The screenshots, printed in blue ink on white, go to black ink with everything else. */
+.page[data-inks="swapped"] :is(.plateShot, .workShot) img { filter: grayscale(1) contrast(1.05); }
+/* Small grey type on the paper is blue now, which is lighter than black, so it is thinned less. */
+.page[data-inks="swapped"] :is(.acts i, .wins i) { opacity: 0.75; }
+.page[data-inks="swapped"] :is(.wins span, .also span, .alsoHead) { opacity: 0.85; }
+.page[data-inks="swapped"] .past { opacity: 0.72; }
+
+/*
+  On a phone or tablet the grain stops short of the bottom of the screen and
+  fades out before it does. iPhone Safari lets the page show behind its bottom
+  bar, but only when nothing pinned to the screen reaches that edge. When
+  something does, it paints a flat band of colour there instead.
+*/
+@media (hover: none) and (pointer: coarse) {
+  .page > .grain {
+    bottom: 140px;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 140px), #0000);
+    mask-image: linear-gradient(#000 calc(100% - 140px), #0000);
+  }
+}
+
+.page a { color: inherit; }
+/* A link to a section stops just under the navigation bar. */
+.page [id] { scroll-margin-top: var(--bar); }
+.record [id] { scroll-margin-top: calc(var(--bar) + var(--pad)); }
+.page a:focus-visible, .page button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Small type set far apart across the full width, the way it sits on a poster. */
+.spread {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin: 0;
+}
+
+.head h2 { margin: 0; font: inherit; font-weight: 700; }
+
+/* Every big word: one heavy grotesque, capitals, packed tight. */
+.name, .claim, .workName, .title, .acts b, .wins b, .billing, .also b, .songWord, .mail {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+}
+
+/* ---------- Halftone prints ---------- */
+
+.print { position: relative; }
+
+/* The photo itself stays out of sight: the dots are drawn from it. */
+.printPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+/* Where the dots cannot be drawn, the photo shows instead: its lights print white and its darks let the ground through. On paper it is the other way round. */
+.print[data-flat] { mix-blend-mode: screen; }
+.print[data-flat][data-black] { mix-blend-mode: multiply; }
+.print[data-flat] .printPhoto { opacity: 1; filter: grayscale(1) contrast(1.3) brightness(0.9); }
+.print[data-flat] .printDots { display: none; }
+
+.printDots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 540px;
+  padding: var(--bar) var(--pad) var(--pad);
+  overflow: clip;
+}
+
+.heroFoot { position: relative; z-index: 3; }
+.heroFoot a { text-decoration: none; }
+.heroFoot a:hover, .heroFoot a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Who he is, said once at the top of the cover, large enough to read from across the room. */
+.intro {
+  position: relative;
+  z-index: 3;
+  order: -1;
+  margin: clamp(24px, 4.4vw, 72px) 0 0;
+  font-size: clamp(21px, 2.7vw, 46px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+/* The name is pulled tall until it fills whatever height the cover has left. */
+.name {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  margin: clamp(14px, 1.7vw, 28px) 0 0;
+}
+
+.name > span { min-height: 0; }
+
+.tall { display: none; }
+
+/* The portrait, printed over the name: white dots for the lights, blue dots for the darks. */
+.portrait {
+  --dot: 6;
+  position: absolute;
+  z-index: 2;
+  right: -8vw;
+  bottom: -5%;
+  height: min(104%, 64vw);
+  aspect-ratio: 1048 / 1416;
+  pointer-events: none;
+}
+
+.heroFoot { align-items: center; margin-top: clamp(14px, 1.8vw, 30px); }
+
+/* ---------- Statement ---------- */
+
+/* A paper sheet in two inks: the portrait in black, the words in blue. */
+.statement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 37vw 3vw;
+  column-gap: 4vw;
+  padding: clamp(40px, 6vw, 96px) var(--pad) 0;
+  background: var(--paper);
+  color: var(--blue);
+}
+
+/* The blue goes down over the black like a second pass through the press: where they cross, both show. */
+.claim {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  margin: 0;
+  mix-blend-mode: multiply;
+}
+
+/* The top of the portrait sits under the last line, so the skyline comes up through the letters. */
+.face {
+  --dot: 4.4;
+  grid-area: 2 / 2;
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  margin-top: -12.5vw;
+  pointer-events: none;
+}
+
+.notes {
+  display: flex;
+  grid-area: 2 / 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4em;
+  padding: clamp(28px, 4vw, 64px) 0 clamp(28px, 3.4vw, 56px);
+}
+
+.notes p { margin: 0; }
+
+.lede {
+  max-width: 21em;
+  font-size: clamp(21px, 2.75vw, 46px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 28ch)); gap: 2em; }
+.notes a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+.notes a:hover { color: var(--ink); }
+
+/* ---------- Work ---------- */
+
+.workSection {
+  position: relative;
+  padding: clamp(40px, 6vw, 96px) var(--pad) 17vw;
+  overflow: clip;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34vw;
+  align-items: start;
+  gap: 2vw;
+  margin-top: clamp(20px, 3vw, 44px);
+}
+
+.works { margin: 0; padding: 0; list-style: none; }
+
+.work {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  gap: 1.6vw;
+  text-decoration: none;
+}
+
+/* On a wide screen the plate beside the list shows the picture and the words. */
+.work .workShot, .work .workInfo { display: none; }
+
+.workNo { padding-top: 0.5em; opacity: 0.6; }
+.work[data-on="true"] .workNo { opacity: 1; }
+
+/* Every name but the one in focus sits a little out of focus. */
+.workName {
+  font-size: 7.1vw;
+  line-height: 0.88;
+  white-space: nowrap;
+  opacity: 0.62;
+  filter: blur(0.02em);
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.work[data-on="true"] .workName { opacity: 1; filter: none; }
+/* A row is its own box and nothing more. The blurred letters spill over the rows above and below, and must not take the pointer with them. */
+.workName { pointer-events: none; }
+
+.plate {
+  position: sticky;
+  top: calc(50svh - 17vw);
+  display: grid;
+  gap: 1.1em;
+  /* The plate runs off the right edge of the page. */
+  margin-right: calc(var(--pad) * -1);
+  text-decoration: none;
+}
+
+.plateShot { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
+/* Every picture stays printed, one on top of the other, and only the one in focus is shown. Changing project is then a swap of finished sheets: nothing is drawn again, so nothing flashes. */
+.plateSheet { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.plateSheet[data-on="true"] { opacity: 1; }
+
+.plateInfo { display: grid; grid-template-columns: 5em minmax(0, 1fr); min-height: 6.6em; padding-right: var(--pad); }
+.plateNo { display: grid; align-content: start; gap: 0.9em; }
+/* The project's own logo, printed in the same white as the words. */
+.plateInfo .plateLogo { width: 3.6em; height: 3em; -webkit-mask-position: left top; mask-position: left top; }
+.plateInfo b, .workInfo b { display: block; font-weight: 700; }
+.workInfo { position: relative; }
+.plateInfo i { display: flex; align-items: center; gap: 0.5em; margin-top: 0.7em; font-style: normal; font-weight: 700; }
+.plate:hover i { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.workShot { position: relative; overflow: hidden; background: #fff; }
+
+/* ---------- Record ---------- */
+
+.record {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 96px) clamp(24px, 5vw, 80px);
+  padding: clamp(52px, 8vw, 128px) var(--pad) clamp(48px, 7vw, 110px);
+  overflow: clip;
+  background: var(--paper);
+  color: var(--ink);
+  --title: clamp(44px, 6.6vw, 112px);
+}
+
+/*
+  One star, cut across the line where the blue section ends and the paper one
+  starts: the top half is paper on blue, the bottom half is blue on paper.
+*/
+.seamStar {
+  position: absolute;
+  right: -3.5vw;
+  width: 26vw;
+  height: 25.22vw;
+  pointer-events: none;
+}
+
+.workSection .seamStar { bottom: -12.61vw; color: var(--paper); }
+.record .seamStar { top: -12.61vw; color: var(--blue); }
+
+.title {
+  margin: 0 0 clamp(18px, 2.4vw, 36px);
+  color: var(--blue);
+  font-size: var(--title);
+  line-height: 0.86;
+}
+
+/* Jobs, set the way a gig poster sets its line-up: who is on now in the big type, who was on before underneath. */
+.when { margin: 0 0 0.5em; color: var(--blue); font: inherit; font-weight: 700; }
+.acts + .when { margin-top: 1.8em; }
+.acts, .wins { margin: 0; padding: 0; list-style: none; }
+
+.acts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: 1.2em;
+  padding-bottom: 0.34em;
+}
+
+.acts b { font-size: clamp(30px, 4.3vw, 72px); line-height: 0.88; white-space: nowrap; }
+.acts p { margin: 0; padding-bottom: 0.28em; font-weight: 600; text-align: right; }
+.acts i, .wins i { font-style: normal; font-weight: 500; opacity: 0.55; }
+.acts i { display: block; }
+.past { opacity: 0.6; }
+.past b { font-size: clamp(20px, 2.3vw, 38px); }
+.past p { padding-bottom: 0.1em; }
+
+.wins li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.8em;
+  padding-bottom: 1.05em;
+}
+
+.wins b { font-size: clamp(20px, 2.5vw, 42px); line-height: 0.9; }
+.wins span { grid-area: 2 / 2 / auto / -1; opacity: 0.72; }
+.mark { width: clamp(20px, 2.2vw, 36px); height: clamp(20px, 2.2vw, 36px); color: var(--blue); }
+
+.also, .stack, .duo { grid-column: 1 / -1; }
+
+/* Experience and awards: two lists, each under its own title, side by side. */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 5vw, 80px);
+}
+
+.alsoHead { margin: 0 0 1.6em; opacity: 0.6; }
+
+/* The stack, set like the credits at the foot of a film poster: a small label, then the names in a run. */
+.billing {
+  display: grid;
+  gap: 0.5em;
+  margin: 0;
+  font-size: clamp(22px, 3.05vw, 52px);
+  line-height: 1.06;
+}
+
+.billing > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); }
+
+.billing dt {
+  padding-top: 0.62em;
+  color: var(--blue);
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+/* A blue dot before every name. The row is pulled left by one dot, so the dot that starts a line is cut off and only the ones between names show. */
+.billing dd { margin: 0; overflow-x: clip; }
+.billing ul { display: flex; flex-wrap: wrap; margin: 0 0 0 -0.74em; padding: 0; list-style: none; }
+.billing li { display: flex; align-items: center; white-space: nowrap; }
+
+.billing li::before {
+  flex: none;
+  width: 0.2em;
+  height: 0.2em;
+  margin: 0 0.27em;
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
+}
+
+.also ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.also a { display: block; height: 100%; text-decoration: none; }
+
+.also b {
+  display: block;
+  margin-bottom: 0.3em;
+  font-size: clamp(24px, 2.75vw, 46px);
+  line-height: 0.9;
+}
+
+/* The arrow after each name says it is a link. It leans out when you point at it. */
+.also b svg { margin-left: 0.14em; color: var(--blue); transition: translate 0.2s ease; }
+.also span { display: block; max-width: 26ch; opacity: 0.72; }
+.also i { display: block; margin-top: 0.4em; color: var(--blue); font-style: normal; font-weight: 700; }
+.also a:hover b, .also a:focus-visible b { color: var(--blue); }
+.also a:hover b svg, .also a:focus-visible b svg { translate: 0.1em -0.1em; }
+
+/* ---------- Outside work ---------- */
+
+.off {
+  padding: var(--pad) var(--pad) clamp(40px, 6vw, 96px);
+  background: var(--ink);
+}
+
+/* Three prints edge to edge across the whole page, each on its own screen: coarse, fine, in between. */
+.wall {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1.02fr;
+  grid-template-rows: minmax(0, 1fr);
+  height: 47vw;
+  margin: var(--pad) calc(var(--pad) * -1) 0;
+}
+
+.wall > :nth-child(1) { --dot: 7.5; }
+.wall > :nth-child(2) { --dot: 3.6; }
+.wall > :nth-child(3) { --dot: 5.2; }
+
+/* Two notes under the prints, one at each edge, like the line above them. */
+.offNotes { align-items: start; gap: 2em; margin-top: var(--pad); }
+.offNotes p { max-width: 34ch; margin: 0; }
+
+/* ---------- The song ---------- */
+
+.player {
+  padding: var(--pad) var(--pad) clamp(40px, 6vw, 96px);
+  background: var(--ink);
+}
+
+/* The cover and the play button are two squares butted together. The song's name fills what is left of the row. */
+.deck {
+  --square: 17vw;
+  display: grid;
+  grid-template-columns: var(--square) var(--square) minmax(0, 1fr);
+  margin-top: clamp(20px, 3vw, 44px);
+}
+
+/* The album cover, in its own colours. The inks can swap around it: it never changes. */
+.cover { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #fff; }
+
+/* The button is the sheet's other ink, so it stands apart from the white cover beside it. */
+.key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.key:focus-visible { outline-color: #fff; }
+@media (hover: hover) {
+  .key:hover { background: #fff; color: var(--blue); }
+}
+
+.keyIcon { width: 30%; height: 34%; margin-left: 5%; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+/* Two bars. */
+.keyIcon[data-playing="true"] { margin-left: 0; clip-path: polygon(0 0, 36% 0, 36% 100%, 0 100%, 0 0, 64% 0, 100% 0, 100% 100%, 64% 100%, 64% 0); }
+
+.keyWord {
+  position: absolute;
+  right: 0.8em;
+  bottom: 0.6em;
+  left: 0.8em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1em;
+  min-width: 0;
+  /* The tile runs to the edge of the page, and has the same air inside on every side. */
+  margin-right: calc(var(--pad) * -1);
+  padding: clamp(12px, 1.5vw, 26px) var(--pad) clamp(10px, 1.1vw, 18px) clamp(16px, 2.6vw, 44px);
+  font-weight: 600;
+}
+
+.songWord { display: block; margin: 0; }
+/* Pressing the tile plays and pauses, like the button beside it. */
+.track { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/*
+  The name, overdriven. The song is one harsh synth pushed far past what the
+  speakers can carry, so its peaks are cut off flat. While the song plays the
+  word gets the same treatment: the louder that synth is, the taller and fatter
+  the letters are driven, in hard steps with nothing in between, and everything
+  that goes past the top and bottom of the line is cut off flat. Then, as in
+  the song, it stops dead on the clean word, every letter sharp and still, for
+  as long as the choir sings, and slams back in when the beat does.
+
+  Until it plays the word is blurred like every other big word and the blur
+  follows the pointer. While it plays the voice decides what is sharp, and in
+  the clean stretch all of it is.
+*/
+/* The two rails the word is cut off at: the top of the capitals and the line they stand on. */
+/* They only cut while the word is driven. At rest and in the clean stretch every letter is whole, round tops and all. */
+.songWord > span > span { --rails: inset(calc(100cqw / 4.37 * 0.05) -10cqw calc(100cqw / 4.37 * 0.03)); }
+.songWord[data-live="drive"] > span > span { clip-path: var(--rails); }
+.songWord > span > span > span { transform-origin: 50% var(--rail-mid, 52%); }
+/* The sharp copy of the word has a second mask that is empty until the clean break, when it covers the whole word. */
+.songWord span[data-level="0"] {
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(90deg, #0000 calc(var(--fx) - 30%), #000 calc(var(--fx) - 16%), #000 calc(var(--fx) + 16%), #0000 calc(var(--fx) + 30%));
+  mask-image: linear-gradient(#000, #000), linear-gradient(90deg, #0000 calc(var(--fx) - 30%), #000 calc(var(--fx) - 16%), #000 calc(var(--fx) + 16%), #0000 calc(var(--fx) + 30%));
+  -webkit-mask-size: 0% 100%, 100% 100%;
+  mask-size: 0% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/*
+  While the song plays, each part of the song moves one thing about the word,
+  so they can be told apart and can pile up:
+  - the synth sets how tall the letters are pulled (`--gain`),
+  - the drums knock the word over: forwards on a kick, back on a clap (`--lean`),
+  - the voice sets how many letters are sharp, from the left (`--said`).
+  The times all come from `peaks.ts`.
+*/
+.songWord[data-live="drive"] > span > span > span { scale: 1 var(--gain, 1); transform: skewX(var(--lean, 0deg)); -webkit-text-stroke: calc((var(--gain, 1) - 1) * 0.016em) currentColor; }
+/* The voice takes the focus over from the pointer. The sharp copy shows up to the letter the voice reaches, the most blurred copy shows the rest, and the cut between them falls in the gap between two letters. */
+.songWord[data-live="drive"] span[data-level="0"] { -webkit-mask-size: var(--said, 0em) 100%, 0 0; mask-size: var(--said, 0em) 100%, 0 0; }
+.songWord[data-live="drive"] span[data-level="3"] { -webkit-mask-image: linear-gradient(90deg, #0000 var(--said, 0em), #000 0); mask-image: linear-gradient(90deg, #0000 var(--said, 0em), #000 0); }
+.songWord[data-live="drive"] span[data-level="1"], .songWord[data-live="drive"] span[data-level="2"] { opacity: 0; }
+/* The choir: every letter sharp, nothing moving. */
+.songWord[data-live="clean"] span[data-level="0"] { -webkit-mask-size: 100% 100%, 100% 100%; mask-size: 100% 100%, 100% 100%; }
+.songWord[data-live="clean"] span[data-level]:not([data-level="0"]) { opacity: 0; }
+
+/*
+  With nothing playing, pointing at the word blows the whole tile out to white,
+  the way the song is pushed until there is nothing left but full level: the
+  tile beside the play button goes solid, and the word is cut out of it, sharp
+  from end to end. One state, in at once and out at once. Nothing moves.
+*/
+@media (hover: hover) {
+  /* The whole tile is the target, so it does not flick off between the word and the line under it. */
+  .track:hover:not(:has([data-live])) { background: #fff; color: var(--ink); }
+  .track:hover .songWord:not([data-live]) span[data-level="0"] { -webkit-mask-size: 100% 100%, 100% 100%; mask-size: 100% 100%, 100% 100%; }
+  .track:hover .songWord:not([data-live]) span[data-level]:not([data-level="0"]) { opacity: 0; }
+}
+
+.track p { align-items: baseline; }
+.spotify { display: flex; align-items: center; gap: 0.45em; text-decoration: none; white-space: nowrap; }
+.spotify svg { width: 1.1em; height: 1.1em; }
+.spotify:hover, .spotify:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Dots that grow with the song. */
+.meter { display: flex; align-items: center; gap: 0.22em; }
+.meter i { flex: none; width: 0.62em; height: 0.62em; border-radius: 50%; background: currentColor; scale: 0.22; }
+
+/* The whole song as one row of a halftone screen, with the time at each end. Press or drag along it to move through the song. */
+.seek {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) 2.6em;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: clamp(14px, 1.6vw, 28px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.seek > span:last-child { text-align: right; }
+
+.dots {
+  display: flex;
+  align-items: center;
+  /* Taller than the dots, so it is easy to hit. */
+  padding: 12px 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.dots:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.dots i { flex: 1; aspect-ratio: 1; border-radius: 50%; background: var(--blue); }
+.dots i[data-played="true"] { background: #fff; }
+
+/* ---------- Contact ---------- */
+
+/* With the bar above it, one full screen of blue: a line, the address, small links. */
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(14px, 1.7vw, 28px);
+  height: calc(100svh - var(--bar));
+  min-height: 500px;
+  padding: var(--pad);
+  overflow: clip;
+}
+
+.contact > * { position: relative; }
+
+/* Read out, not shown: the address says what this sheet is for. */
+.unseen {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A flat star in the sheet's other ink: black on the blue, blue on the black while the song plays. It never moves. */
+.footStar {
+  position: absolute !important;
+  top: 50%;
+  left: 60%;
+  /* Too big for the sheet: its top point and its feet are cut off by the edges. */
+  width: min(96vw, 150svh);
+  aspect-ratio: 100 / 97;
+  background: var(--ink);
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  translate: -50% -47%;
+  rotate: 9deg;
+  pointer-events: none;
+}
+
+/* The same size and weight as the line at the top of the cover. */
+.reach { margin: 0; font-size: clamp(21px, 2.7vw, 46px); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; }
+.reach span { display: block; }
+
+/* The address, in capitals like every other big word, edge to edge. Pointing at it underlines it, with no movement. */
+.mail { --stack-align: center; display: grid; flex: 1; min-height: 0; text-decoration: none; }
+.mail > span { min-height: 0; }
+/* Pulled from its middle, so it stays in the middle of the sheet. */
+.mail span[data-stretch] > span { transform-origin: 50% 50%; }
+
+.mail:focus-visible span[data-stretch] > span { box-shadow: 0 max(2px, 0.3vw) 0 0 currentColor; }
+@media (hover: hover) {
+  .mail:hover span[data-stretch] > span { box-shadow: 0 max(2px, 0.3vw) 0 0 currentColor; }
+}
+
+/* Everywhere else he can be found, in one row along the bottom. */
+.links { flex-wrap: wrap; align-items: center; gap: 1em 1.2em; }
+.links a { display: flex; align-items: center; gap: 0.45em; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.links a svg { flex: none; width: 1.1em; height: 1.1em; }
+.links a:hover, .links a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- A tall screen that is not a phone, such as a tablet held upright ---------- */
+
+/* One word cannot fill that much height, so the full name is stacked, as on a phone. */
+@media (min-width: 761px) and (max-aspect-ratio: 1 / 1) {
+  .name .wide { display: none; }
+  .name .tall { display: block; }
+  .portrait { right: -10vw; bottom: -3%; height: 62%; }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .wide { display: none; }
+  .tall { display: block; }
+
+  .intro { margin-top: 22px; }
+  /* The print sits low, over the last word, so the first two stay clean. */
+  .portrait { --dot: 3.5; right: -20vw; bottom: -3svh; height: 56svh; }
+  .heroFoot { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 16px; }
+
+  .statement { grid-template-columns: minmax(0, 1fr); }
+  .face { --dot: 3.2; grid-area: auto; width: 76vw; margin: -27vw calc(var(--pad) * -1) 0 auto; }
+  .notes { grid-area: auto; }
+  .facts { grid-template-columns: 1fr; gap: 1.2em; }
+  .offNotes { flex-direction: column; gap: 1.2em; }
+
+  .workSection { padding-bottom: 30vw; }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .plate { display: none; }
+  .work { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 28px; }
+  .work .workShot { display: block; }
+  .work .workInfo { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.2em; }
+  .workInfo .workLogo { grid-area: 1 / 2 / span 2; width: 3.6em; height: 2.9em; -webkit-mask-position: right top; mask-position: right top; }
+  .workNo { display: none; }
+  .workName { font-size: 11.4vw; }
+  .workShot { height: 46vw; }
+
+  .seamStar { right: -9vw; width: 48vw; height: 46.56vw; }
+  .workSection .seamStar { bottom: -23.28vw; }
+  .record .seamStar { top: -23.28vw; }
+  .record { grid-template-columns: minmax(0, 1fr); padding-top: 30vw; --title: 13.4vw; }
+  .duo { grid-template-columns: minmax(0, 1fr); row-gap: clamp(48px, 6vw, 96px); }
+  .acts li { grid-template-columns: minmax(0, 1fr); padding-bottom: 0.7em; }
+  .acts b { font-size: 10.6vw; }
+  .acts p, .past p { padding: 0.2em 0 0; text-align: left; }
+  .acts i { display: inline; }
+  .acts i::before { content: ", "; }
+  .past b { font-size: 6.6vw; }
+  .wins b { font-size: 6.6vw; }
+  .also ul { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .also b { font-size: 9vw; }
+  .billing { gap: 1.1em; font-size: 7.4vw; line-height: 1.12; }
+  .billing > div { grid-template-columns: minmax(0, 1fr); }
+  .billing dt { padding: 0 0 0.3em; }
+
+  .wall { grid-template-columns: 1fr 1fr; grid-template-rows: 78vw 92vw; height: auto; }
+  .wall > :nth-child(1) { --dot: 5; grid-column: 1 / -1; }
+  .wall > :nth-child(2) { --dot: 2.8; }
+  .wall > :nth-child(3) { --dot: 3.8; }
+  .deck { --square: calc(50vw - var(--pad)); grid-template-columns: var(--square) var(--square); row-gap: 18px; }
+  .track { grid-column: 1 / -1; gap: 0.9em; margin-right: 0; padding: 0; }
+  /* The times move under the row, so the dots can be as big as the screen allows. */
+  .seek { grid-template-columns: 1fr 1fr; gap: 0; }
+  .dots { grid-area: 1 / 1 / auto / -1; }
+  .dots i:nth-child(even) { display: none; }
+
+  .footStar { top: 46%; left: 58%; width: 200vw; translate: -50% -50%; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95em 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workName, .also b svg { transition: none; }
+}

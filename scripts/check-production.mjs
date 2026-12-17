@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 
 const base = process.argv[2] || "http://127.0.0.1:3222";
 const routes = ["/", "/works/ganesa-space", "/works/taleka", "/works/8ehradioitb", "/works/gep2025", "/works/spakbor-hills", "/works/meddocs-wjc", "/experiences", "/coming-soon", "/shortener", "/s/nonexistent-performance-check"];
+// Visitors get the old or the new design at random (see middleware.ts). These checks are for the old one.
+const old = { headers: { cookie: "site-version=old" } };
 let initialBytes = 0;
 for (const route of routes) {
-  const response = await fetch(base + route);
+  const response = await fetch(base + route, old);
   assert.equal(response.status, 200, route);
   const html = await response.text();
   assert.match(html, /<nav/, `${route}: persistent navigation`);
@@ -36,6 +38,22 @@ for (const [oldRoute, destination] of [["/works/taskly", "/works/taleka"], ["/wo
   assert.equal(response.status, 308);
   assert.equal(response.headers.get("location"), destination);
 }
+// The new design answers at the same addresses, and ?v= picks a design whatever was remembered.
+for (const route of ["/", "/works/ganesa-space", "/works/taleka", "/works/8ehradioitb", "/works/gep2025", "/works/spakbor-hills", "/works/meddocs-wjc"]) {
+  const response = await fetch(`${base}${route}?v=new`, old);
+  assert.equal(response.status, 200, `${route}: new design`);
+  assert.match(response.headers.get("set-cookie") ?? "", /site-version=new/, `${route}: remember the new design`);
+  const html = await response.text();
+  assert.match(html, /data-brutal="(focus|case)"/, `${route}: new design`);
+  assert.doesNotMatch(html, /Design versions/, `${route}: no draft switcher on the real address`);
+  console.log(`PASS ${route} (new)`);
+}
+const forcedOld = await fetch(`${base}/?v=old`, { headers: { cookie: "site-version=new" } });
+assert.doesNotMatch(await forcedOld.text(), /data-brutal=/, "?v=old must show the old design");
+const drawn = new Set();
+for (let visit = 0; visit < 60; visit++) drawn.add((await fetch(base + "/")).headers.get("set-cookie")?.match(/site-version=(\w+)/)?.[1]);
+assert.deepEqual([...drawn].sort(), ["new", "old"], "New visitors must be split between both designs");
+console.log("PASS random split");
 const notFound = await fetch(base + "/nonexistent-performance-check");
 assert.equal(notFound.status, 404);
 const chatbot = await fetch(base + "/chatbot", { redirect: "manual" });

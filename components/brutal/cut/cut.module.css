@@ -1,0 +1,178 @@
+/*
+  Version 9, Cut. The page is a sheet of blue paper with shapes cut out of it.
+  Black-and-white photos sit still behind it, and you only see them through
+  the holes as the sheet slides past.
+*/
+.page {
+  --blue: #1230ff;
+  --ink: #0a0a0a;
+  --pad: clamp(14px, 1.5vw, 24px);
+  --select-ground: #fff;
+  --select-ink: #1230ff;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.page a { color: inherit; text-decoration: none; }
+.page a:focus-visible, .page button:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.page p, .page h1, .page h2, .page ul { margin: 0; padding: 0; list-style: none; }
+
+/* The clip keeps each fixed photo inside its own layer, so every layer has its own picture behind it. */
+.layer {
+  position: relative;
+  /* Layers overlap by a pixel, so no hairline of the next photo shows between them. */
+  margin-bottom: -1px;
+  clip-path: inset(0);
+}
+
+.behind {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  -webkit-mask: var(--hole) var(--at) / var(--size) no-repeat, linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+  mask: var(--hole) var(--at) / var(--size) no-repeat, linear-gradient(#000, #000);
+  mask-composite: exclude;
+  transition: -webkit-mask-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), mask-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.layer[data-tone="ink"] .sheet { background: var(--ink); }
+.on { position: relative; }
+
+.spread { display: flex; justify-content: space-between; gap: 0.6em; }
+.small { max-width: 32ch; }
+.small b { font-weight: 700; }
+
+/* Big type is plain bold lowercase, set tight. */
+.name, .claim, .work h2, .record h2, .mail {
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+}
+
+/* ---------- Hero ---------- */
+
+.hero .on {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100svh;
+  min-height: 560px;
+  padding: var(--pad);
+}
+
+.name { font-size: clamp(56px, 12.2vw, 210px); }
+
+/* ---------- Statement ---------- */
+
+.say .on { display: grid; gap: 2em; padding: clamp(60px, 10vw, 170px) var(--pad); }
+.claim { max-width: 9ch; font-size: clamp(52px, 10.6vw, 184px); }
+
+/* ---------- Work ---------- */
+
+.workLink { display: block; }
+
+.work .on {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2em;
+  min-height: 86svh;
+  padding: var(--pad) var(--pad) var(--pad) 58%;
+}
+
+.flip .on { padding: var(--pad) 58% var(--pad) var(--pad); }
+.work h2 { font-size: clamp(44px, 6.8vw, 120px); }
+
+/* Point at a work and the window opens wider. */
+.workLink:hover .sheet, .workLink:focus-visible .sheet { -webkit-mask-size: 55% 88%; mask-size: 55% 88%; }
+
+/* ---------- Record ---------- */
+
+.record .on {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+  padding: clamp(70px, 11vw, 190px) var(--pad);
+}
+
+.record h2 { margin-bottom: 0.45em; font-size: clamp(52px, 8vw, 136px); }
+.record li { padding: 0.42em 0; }
+.record li a { display: block; }
+.record b { display: block; font-weight: 700; }
+.record li span { opacity: 0.66; }
+.record li[data-past="true"] { opacity: 0.55; }
+.record a:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* ---------- Contact ---------- */
+
+.contact .behind img { filter: grayscale(1) brightness(0.55) contrast(1.35); }
+
+.contact .on {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: var(--pad);
+}
+
+.mail { align-self: flex-start; font-size: clamp(34px, 8.4vw, 146px); }
+.mail:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; }
+.links a:hover, .song:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.song {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.song i { width: 0.6em; height: 0.7em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.song[data-playing="true"] i { clip-path: none; }
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .hero { --at: 50% 54% !important; --size: 124vw !important; }
+  /* Bring the face down into the star. */
+  .hero .behind img { scale: 1.45; transform-origin: 42% 27%; translate: 7% 24%; }
+  .hero .spread span:nth-child(2) { display: none; }
+  .name { font-size: 19.5vw; }
+  .say { --at: 96% 96% !important; --size: 62vw !important; }
+  .say .on { padding-bottom: 62vw; }
+  .claim { font-size: 17vw; }
+
+  .work { --at: 50% 0% !important; --size: 100% 54% !important; }
+  .work .on, .flip .on { justify-content: flex-end; min-height: 108vw; padding: 60vw var(--pad) 34px; gap: 0.7em; }
+  .work h2 { font-size: 13.5vw; }
+  .workLink:hover .sheet { -webkit-mask-size: 100% 54%; mask-size: 100% 54%; }
+
+  .record { --at: 100% 0% !important; --size: 46vw !important; }
+  .record .on { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 40vw; }
+  .record h2 { font-size: 22vw; }
+  .contact { --size: 132vw !important; }
+  .mail { font-size: 9.4vw; }
+  .links { flex-wrap: wrap; justify-content: flex-start; gap: 0.4em 1.2em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { transition: none; }
+}

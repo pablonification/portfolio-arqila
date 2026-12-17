@@ -1,0 +1,90 @@
+/*
+  Shared pieces for the blue versions: black-and-white photos, one flat blue,
+  print grain, and type that goes in and out of focus.
+*/
+
+/* Every photo is printed black and white. The blue is the only colour. */
+.bw {
+  filter: grayscale(1) contrast(1.18);
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Print grain over the whole page, so flat colour reads as ink on paper. */
+.grain {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .95 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/*
+  Focus pull. The same word is stacked four times, sharp to very blurred, and
+  each copy only shows in a band around the focus point `--fx`. Near the point
+  the word is sharp, and it melts the further away it gets.
+*/
+.focus {
+  --fx: 50%;
+  display: inline-grid;
+}
+
+.focusLayer {
+  grid-area: 1 / 1;
+  /* Room for the blur to spread before the mask cuts it off. */
+  margin: -0.3em;
+  padding: 0.3em;
+}
+
+.focusLayer[data-level="0"] {
+  -webkit-mask-image: linear-gradient(90deg, #0000 calc(var(--fx) - 30%), #000 calc(var(--fx) - 16%), #000 calc(var(--fx) + 16%), #0000 calc(var(--fx) + 30%));
+  mask-image: linear-gradient(90deg, #0000 calc(var(--fx) - 30%), #000 calc(var(--fx) - 16%), #000 calc(var(--fx) + 16%), #0000 calc(var(--fx) + 30%));
+}
+
+.focusLayer[data-level="1"] {
+  filter: blur(0.005em);
+  -webkit-mask-image: linear-gradient(90deg, #0000 calc(var(--fx) - 50%), #000 calc(var(--fx) - 36%), #000 calc(var(--fx) - 30%), #0000 calc(var(--fx) - 16%), #0000 calc(var(--fx) + 16%), #000 calc(var(--fx) + 30%), #000 calc(var(--fx) + 36%), #0000 calc(var(--fx) + 50%));
+  mask-image: linear-gradient(90deg, #0000 calc(var(--fx) - 50%), #000 calc(var(--fx) - 36%), #000 calc(var(--fx) - 30%), #0000 calc(var(--fx) - 16%), #0000 calc(var(--fx) + 16%), #000 calc(var(--fx) + 30%), #000 calc(var(--fx) + 36%), #0000 calc(var(--fx) + 50%));
+}
+
+.focusLayer[data-level="2"] {
+  filter: blur(0.011em);
+  -webkit-mask-image: linear-gradient(90deg, #0000 calc(var(--fx) - 72%), #000 calc(var(--fx) - 58%), #000 calc(var(--fx) - 50%), #0000 calc(var(--fx) - 36%), #0000 calc(var(--fx) + 36%), #000 calc(var(--fx) + 50%), #000 calc(var(--fx) + 58%), #0000 calc(var(--fx) + 72%));
+  mask-image: linear-gradient(90deg, #0000 calc(var(--fx) - 72%), #000 calc(var(--fx) - 58%), #000 calc(var(--fx) - 50%), #0000 calc(var(--fx) - 36%), #0000 calc(var(--fx) + 36%), #000 calc(var(--fx) + 50%), #000 calc(var(--fx) + 58%), #0000 calc(var(--fx) + 72%));
+}
+
+.focusLayer[data-level="3"] {
+  filter: blur(0.02em);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--fx) - 72%), #0000 calc(var(--fx) - 58%), #0000 calc(var(--fx) + 58%), #000 calc(var(--fx) + 72%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--fx) - 72%), #0000 calc(var(--fx) - 58%), #0000 calc(var(--fx) + 58%), #000 calc(var(--fx) + 72%));
+}
+
+/* Stretches its child to the full height of the box, like poster type. */
+.fill {
+  display: grid;
+  align-items: center;
+  min-height: 0;
+}
+
+.fillInner {
+  min-width: 0;
+  scale: 1 1.35;
+}
+
+/* ---------- Two colours ---------- */
+
+/* Printed in blue ink: darks go blue, lights stay white. */
+.duo { filter: contrast(1.12) url(#duo-ink); }

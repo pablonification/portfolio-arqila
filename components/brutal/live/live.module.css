@@ -1,0 +1,484 @@
+/*
+  Version 3, Live.
+  A gig poster: black sheets and red sheets, taking turns. Three voices:
+  the headline (Archivo Black, squeezed narrow), the label (bold grotesque,
+  set tight) and the typewriter line.
+*/
+.page {
+  --black: #0a0a0a;
+  --red: #ee2410;
+  --bone: #efe9dd;
+  --pad: clamp(14px, 2.2vw, 32px);
+  --select-ground: var(--bone);
+  --select-ink: var(--black);
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--black);
+  color: var(--bone);
+  font-family: var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Print grain over everything, so the flat colours read as ink on paper. */
+.grain {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.typed {
+  font-family: var(--font-typewriter), "Courier New", monospace;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.typed a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.star {
+  display: inline-block;
+  flex: none;
+  width: 0.62em;
+  margin: 0 0.5em;
+  vertical-align: 0.02em;
+}
+
+.headline,
+.name,
+.email,
+.song,
+.actName,
+.support {
+  font-family: var(--font-archivo), Impact, "Arial Narrow", sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+}
+
+/* ---------- Hero: the night of the show ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: max(100svh, 560px);
+  flex-direction: column;
+  padding: var(--pad);
+  overflow: clip;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: clamp(8px, 1.2vw, 16px);
+  font-family: var(--font-typewriter), "Courier New", monospace;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nav a:hover {
+  background: var(--bone);
+  color: var(--black);
+}
+
+.name {
+  position: relative;
+  --fit-tracking: -0.02em;
+  color: var(--red);
+  line-height: 0.76;
+}
+
+.name > span > span {
+  /* Cap letters only: drop the empty space a line keeps above and below them. */
+  margin: -0.04em 0 0.02em;
+}
+
+.tall {
+  display: none;
+}
+
+.billing {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: var(--pad);
+  font-size: clamp(0.95rem, 1.9vw, 1.7rem);
+}
+
+/* ---------- Red sheets ---------- */
+
+.red {
+  padding: clamp(36px, 5.5vw, 84px) var(--pad);
+  background: var(--red);
+  color: var(--black);
+}
+
+.red .typed {
+  padding-bottom: clamp(18px, 2.6vw, 36px);
+}
+
+/* Four tall windows, each a photocopy printed straight onto the red. */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 22px);
+  max-width: 1180px;
+  margin: 0 auto clamp(28px, 4vw, 56px);
+}
+
+.slot {
+  display: block;
+  aspect-ratio: 9 / 19;
+  margin-bottom: clamp(10px, 1.6vw, 22px);
+  overflow: hidden;
+}
+
+.slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.label {
+  font-size: clamp(0.8rem, 1.9vw, 1.6rem);
+  line-height: 0.92;
+  text-align: center;
+}
+
+.sheetTitle {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-weight: 900;
+  font-stretch: 100%;
+  --fit-tracking: -0.065em;
+  line-height: 0.8;
+}
+
+.spread {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 12% clamp(4px, 0.8vw, 12px);
+  font-family: var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(1.2rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.dateline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  row-gap: 0.25em;
+  padding-top: clamp(22px, 3.4vw, 48px);
+  font-size: clamp(0.95rem, 2.5vw, 2.2rem);
+}
+
+.dateline a:hover,
+.resume:hover {
+  background: var(--black);
+  color: var(--red);
+}
+
+.resume {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.3em;
+  margin: clamp(18px, 2.4vw, 32px) auto 0;
+  padding: 2px 6px;
+  font-family: var(--font-typewriter), "Courier New", monospace;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Black sheets ---------- */
+
+.night {
+  padding: clamp(40px, 6vw, 96px) var(--pad);
+  color: var(--red);
+}
+
+.night .typed {
+  padding-bottom: clamp(16px, 2.2vw, 30px);
+  color: var(--bone);
+}
+
+/* The line-up: every project a name on the bill, biggest type on the page. */
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(18px, 2.6vw, 40px) clamp(20px, 3.4vw, 56px);
+  padding-bottom: clamp(40px, 6vw, 88px);
+}
+
+.act {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: start;
+  gap: 0.07em 0.14em;
+  font-size: clamp(3.3rem, 10.4vw, 10.5rem);
+}
+
+.actName {
+  letter-spacing: -0.02em;
+  line-height: 0.78;
+  white-space: nowrap;
+}
+
+.thumb {
+  width: 0.98em;
+  height: 0.7em;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tag {
+  grid-column: 1 / -1;
+  color: var(--bone);
+  font-family: var(--font-typewriter), "Courier New", monospace;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.act:hover .actName,
+.act:focus-visible .actName {
+  color: var(--bone);
+}
+
+.support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  row-gap: 0.12em;
+  font-size: clamp(1.9rem, 5vw, 5rem);
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+}
+
+.support li {
+  display: flex;
+  align-items: center;
+}
+
+.support .star {
+  width: 0.34em;
+  margin: 0 0.3em;
+  color: var(--bone);
+}
+
+.support a:hover {
+  color: var(--bone);
+}
+
+/* The record: set like the back of a tour shirt, one win per line. */
+.record {
+  display: grid;
+  gap: 0.2em;
+  font-size: clamp(0.9rem, 2.7vw, 2.6rem);
+  line-height: 0.98;
+  text-align: center;
+}
+
+.record li {
+  text-wrap: balance;
+}
+
+.record .star {
+  width: 0.5em;
+  margin: 0 0.36em;
+}
+
+/* The song: one enormous button. */
+.song {
+  display: block;
+  width: 100%;
+  --fit-tracking: -0.02em;
+  color: var(--red);
+  line-height: 0.78;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.song:hover {
+  color: var(--bone);
+}
+
+.song .typed {
+  display: block;
+  padding-top: clamp(10px, 1.4vw, 20px);
+}
+
+.songIcon {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.64em;
+  margin-right: 0.12em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.songIcon[data-playing="true"] {
+  clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.prints {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 1.6vw, 22px);
+  padding: clamp(40px, 6vw, 96px) 0;
+}
+
+.prints li {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.prints img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.films {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 22px);
+}
+
+/* Posters run off in the sheet's own two inks. Point at one for the real thing. */
+.films li {
+  background: var(--red);
+}
+
+.films img {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.35);
+  mix-blend-mode: multiply;
+}
+
+.films li:hover img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+@media (hover: none) {
+  .films img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  padding-bottom: clamp(56px, 8vw, 120px);
+}
+
+.email {
+  display: block;
+  --fit-tracking: -0.02em;
+  line-height: 0.8;
+}
+
+.email:hover {
+  color: var(--bone);
+}
+
+@media (max-width: 799px) {
+  .wide {
+    display: none;
+  }
+
+  .tall {
+    display: block;
+  }
+
+  .billing {
+    font-size: 0.8rem;
+  }
+
+  .slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+
+  .slot {
+    aspect-ratio: 4 / 5;
+  }
+
+  .label {
+    font-size: 1.05rem;
+  }
+
+  /* Sized so the longest name and its picture still fit on one line. */
+  .act {
+    font-size: 13.4vw;
+  }
+
+  .acts {
+    justify-content: flex-start;
+  }
+
+  .prints {
+    flex-wrap: wrap;
+  }
+
+  .prints li:first-child {
+    flex-basis: 100%;
+  }
+
+  .films {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

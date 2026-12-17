@@ -72,6 +72,14 @@ Use `OptimizedImage` for page media, with explicit `sizes` matching its displaye
 
 `npm run check:production -- <base-url>` checks the served production routes, image previews, responsive image sizing, redirects, and the initial JavaScript budget. Run it after `npm run build` and `npm run start`.
 
+## Brutalist drafts
+
+Nine candidate redesigns of the home page live under `/v/`. The first round is `/v/1` (Paper), `/v/2` (Signal) and `/v/3` (Live). The second round is black-and-white photos with one blue: `/v/4` (Focus, type that sharpens where you point), `/v/5` (Board, a wall of tiles) and `/v/6` (Grain, photos burnt down to grain). The third round pushes that look further: `/v/7` (Window, the name as windows onto a photo), `/v/8` (Riso, blue halftone photos with black type printed over them) and `/v/9` (Cut, a blue sheet with shapes cut out of it, sliding over fixed photos). They share their words and photos through `components/brutal/content.ts`, the second round also shares `components/brutal/kit/`, and all are hidden from search engines except `/v/4`.
+
+`/v/4` is live as the new design. `middleware.ts` gives each visitor the original or the new design at random (50/50, `NEW_SHARE`) on `/` and the project pages, and remembers it in the `site-version` cookie for 90 days. Add `?v=new`, `?v=old` or `?v=random` to any address to pick or redraw. Each one skips the site's nav, footer and moving background.
+
+The black-and-white photocopy prints in `public/me/xerox/` are made by `node scripts/xerox-images.mjs`. Re-run it after adding a photo to the list at the top of that file.
+
 ## Optional URL shortener storage
 
 The shortener uses an in-memory store when Upstash is not configured. For persistent short links and click statistics, set:
