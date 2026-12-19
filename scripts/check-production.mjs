@@ -50,9 +50,10 @@ for (const route of ["/", "/works/ganesa-space", "/works/taleka", "/works/8ehrad
 }
 const forcedOld = await fetch(`${base}/?v=old`, { headers: { cookie: "site-version=new" } });
 assert.doesNotMatch(await forcedOld.text(), /data-brutal=/, "?v=old must show the old design");
+// Every load draws again, even for a visitor who was just shown one design.
 const drawn = new Set();
-for (let visit = 0; visit < 60; visit++) drawn.add((await fetch(base + "/")).headers.get("set-cookie")?.match(/site-version=(\w+)/)?.[1]);
-assert.deepEqual([...drawn].sort(), ["new", "old"], "New visitors must be split between both designs");
+for (let visit = 0; visit < 60; visit++) drawn.add(/data-brutal=/.test(await (await fetch(base + "/", { headers: { cookie: "site-shown=new" } })).text()) ? "new" : "old");
+assert.deepEqual([...drawn].sort(), ["new", "old"], "Page loads must be split between both designs");
 console.log("PASS random split");
 const notFound = await fetch(base + "/nonexistent-performance-check");
 assert.equal(notFound.status, 404);
