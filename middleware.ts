@@ -16,7 +16,9 @@ import { NextResponse, type NextRequest } from "next/server";
 type Version = "old" | "new";
 
 // The version picked with ?v=, kept until the browser closes.
-const PICKED = "site-version";
+// A new name: the old "site-version" cookie held a 90-day random draw, not a pick, so it is cleared.
+const PICKED = "site-pick";
+const LEGACY = "site-version";
 // The version drawn for the page that is open, so its links stay in the same design.
 const SHOWN = "site-shown";
 // The share of page loads that get the new site.
@@ -68,6 +70,7 @@ export function middleware(request: NextRequest) {
   if (isVersion(asked) && asked !== picked) response.cookies.set(PICKED, asked, { path: "/", sameSite: "lax" });
   if (asked === "random") response.cookies.delete(PICKED);
   if (version !== shown) response.cookies.set(SHOWN, version, { path: "/", sameSite: "lax" });
+  if (request.cookies.has(LEGACY)) response.cookies.delete(LEGACY);
   return response;
 }
 

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const base = process.argv[2] || "http://127.0.0.1:3222";
 const routes = ["/", "/works/ganesa-space", "/works/taleka", "/works/8ehradioitb", "/works/gep2025", "/works/spakbor-hills", "/works/meddocs-wjc", "/experiences", "/coming-soon", "/shortener", "/s/nonexistent-performance-check"];
 // Visitors get the old or the new design at random (see middleware.ts). These checks are for the old one.
-const old = { headers: { cookie: "site-version=old" } };
+const old = { headers: { cookie: "site-pick=old" } };
 let initialBytes = 0;
 for (const route of routes) {
   const response = await fetch(base + route, old);
@@ -42,17 +42,23 @@ for (const [oldRoute, destination] of [["/works/taskly", "/works/taleka"], ["/wo
 for (const route of ["/", "/works/ganesa-space", "/works/taleka", "/works/8ehradioitb", "/works/gep2025", "/works/spakbor-hills", "/works/meddocs-wjc"]) {
   const response = await fetch(`${base}${route}?v=new`, old);
   assert.equal(response.status, 200, `${route}: new design`);
-  assert.match(response.headers.get("set-cookie") ?? "", /site-version=new/, `${route}: remember the new design`);
+  assert.match(response.headers.get("set-cookie") ?? "", /site-pick=new/, `${route}: remember the new design`);
   const html = await response.text();
   assert.match(html, /data-brutal="(focus|case)"/, `${route}: new design`);
   assert.doesNotMatch(html, /Design versions/, `${route}: no draft switcher on the real address`);
   console.log(`PASS ${route} (new)`);
 }
-const forcedOld = await fetch(`${base}/?v=old`, { headers: { cookie: "site-version=new" } });
+const forcedOld = await fetch(`${base}/?v=old`, { headers: { cookie: "site-pick=new" } });
 assert.doesNotMatch(await forcedOld.text(), /data-brutal=/, "?v=old must show the old design");
 // Every load draws again, even for a visitor who was just shown one design.
 const drawn = new Set();
-for (let visit = 0; visit < 60; visit++) drawn.add(/data-brutal=/.test(await (await fetch(base + "/", { headers: { cookie: "site-shown=new" } })).text()) ? "new" : "old");
+for (let visit = 0; visit < 60; visit++) {
+  // Also carries the 90-day cookie the first version of the split left behind, which must not stop the draw.
+  const response = await fetch(base + "/", { headers: { cookie: "site-shown=new; site-version=new" } });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  drawn.add(/data-brutal="focus"/.test(html) ? "new" : /id="hola"/.test(html) ? "old" : "neither");
+}
 assert.deepEqual([...drawn].sort(), ["new", "old"], "Page loads must be split between both designs");
 console.log("PASS random split");
 const notFound = await fetch(base + "/nonexistent-performance-check");
