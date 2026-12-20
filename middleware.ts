@@ -2,23 +2,26 @@ import { NextResponse, type NextRequest } from "next/server";
 
 /*
   Two versions of the site live at the same addresses: the original one and the
-  new one (the pages under /v/4). Each visitor is given one of them at random on
-  their first visit and keeps it, so the site does not change look between two
-  clicks.
+  new one (the pages under /v/4). Every page load (a visit or a refresh) draws one
+  of them at random. Clicking a link inside the page stays in the design that was
+  drawn, so the site does not change look between two clicks.
 
   To look at a version yourself, add ?v= to any address:
     ?v=old     the original site
     ?v=new     the new site
-    ?v=random  forget the choice and draw again
-  The choice is remembered until it is changed the same way.
+    ?v=random  back to a new draw on every load
+  ?v=old and ?v=new stick until the browser is closed or ?v=random is used.
 */
 
 type Version = "old" | "new";
 
-const COOKIE = "site-version";
-// How long a visitor keeps their version: 90 days.
-const KEEP = 60 * 60 * 24 * 90;
-// The share of new visitors who get the new site.
+// The version picked with ?v=, kept until the browser closes.
+// A new name: the old "site-version" cookie held a 90-day random draw, not a pick, so it is cleared.
+const PICKED = "site-pick";
+const LEGACY = "site-version";
+// The version drawn for the page that is open, so its links stay in the same design.
+const SHOWN = "site-shown";
+// The share of page loads that get the new site.
 const NEW_SHARE = 0.5;
 // Where the new version's pages really are.
 const NEW_HOME = "/v/4";
@@ -37,17 +40,23 @@ function newPage(pathname: string) {
 export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const asked = searchParams.get("v");
-  const saved = request.cookies.get(COOKIE)?.value;
+  const picked = asked === "random" ? undefined : request.cookies.get(PICKED)?.value;
+  const shown = request.cookies.get(SHOWN)?.value;
+  // A click inside an open page, which the framework fetches in the background, rather than a load or refresh.
+  // The framework hides its own header for this from middleware, so this uses the browser's.
+  const dest = request.headers.get("sec-fetch-dest");
+  const inPage = dest !== null && dest !== "document";
   // The new version's own address shows the new version, and so do its links from there.
   const direct = pathname === NEW_HOME || pathname.startsWith(`${NEW_HOME}/`);
-  // A page only the original site has: a first-time visitor who lands there stays on the original site.
+  // A page only the original site has.
   const onlyOld = !direct && newPage(pathname) === null;
 
   let version: Version;
   if (isVersion(asked)) version = asked;
   else if (direct) version = "new";
-  else if (isVersion(saved) && asked !== "random") version = saved;
+  else if (isVersion(picked)) version = picked;
   else if (onlyOld) version = "old";
+  else if (inPage && isVersion(shown)) version = shown;
   else version = Math.random() < NEW_SHARE ? "new" : "old";
 
   const to = version === "new" && !direct ? newPage(pathname) : null;
@@ -58,7 +67,10 @@ export function middleware(request: NextRequest) {
     response = NextResponse.rewrite(url);
   } else response = NextResponse.next();
 
-  if (version !== saved) response.cookies.set(COOKIE, version, { path: "/", maxAge: KEEP, sameSite: "lax" });
+  if (isVersion(asked) && asked !== picked) response.cookies.set(PICKED, asked, { path: "/", sameSite: "lax" });
+  if (asked === "random") response.cookies.delete(PICKED);
+  if (version !== shown) response.cookies.set(SHOWN, version, { path: "/", sameSite: "lax" });
+  if (request.cookies.has(LEGACY)) response.cookies.delete(LEGACY);
   return response;
 }
 
