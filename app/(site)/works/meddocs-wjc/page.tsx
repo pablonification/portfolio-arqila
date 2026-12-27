@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share-card";
 import StackIcon from "tech-stack-icons";
 import ProjectPage, { StackImage, type Project } from "@/components/project/ProjectPage";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "Meddocs West Java Chapter",
   description:
     "An all-in-one operational platform for motorcycle communities, covering events, membership, payments, and documentation.",
+  ...shareCard("meddocs-wjc"),
 };
 
 const stackIcon = (name: string, icon: string) => ({

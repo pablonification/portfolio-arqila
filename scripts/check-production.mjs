@@ -61,6 +61,37 @@ for (let visit = 0; visit < 60; visit++) {
 }
 assert.deepEqual([...drawn].sort(), ["new", "old"], "Page loads must be split between both designs");
 console.log("PASS random split");
+// A project page keeps the design that was last shown, however it is opened.
+for (const shown of ["new", "old"]) {
+  for (const dest of ["document", "empty"]) {
+    for (let visit = 0; visit < 10; visit++) {
+      const html = await (await fetch(base + "/works/taleka", { headers: { cookie: `site-shown=${shown}`, "sec-fetch-dest": dest } })).text();
+      assert.equal(/data-brutal="case"/.test(html), shown === "new", `/works/taleka (${dest}) must stay in the ${shown} design`);
+    }
+  }
+}
+console.log("PASS projects keep the design shown");
+// A shared link has its own picture, the same in both designs, and it is really there.
+const pictures = new Set();
+for (const route of ["/", "/works/ganesa-space", "/works/taleka", "/works/8ehradioitb", "/works/gep2025", "/works/spakbor-hills", "/works/meddocs-wjc"]) {
+  const cards = [];
+  for (const design of ["old", "new"]) {
+    const html = await (await fetch(base + route, { headers: { cookie: `site-pick=${design}` } })).text();
+    cards.push([...html.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)"/g)].map(([, name, value]) => `${name}=${value}`));
+  }
+  assert.deepEqual(cards[0], cards[1], `${route}: same share card in both designs`);
+  const picture = (name) => cards[0].filter((tag) => tag.startsWith(`${name}=`)).map((tag) => tag.slice(name.length + 1));
+  const [image, ...extra] = picture("og:image");
+  assert.ok(image && !extra.length, `${route}: one share picture`);
+  assert.equal(picture("twitter:image").length, 1, `${route}: share picture on X`);
+  const { pathname, search } = new URL(image);
+  const response = await fetch(base + pathname + search);
+  assert.equal(response.status, 200, `${route}: ${pathname}`);
+  assert.equal(response.headers.get("content-type"), "image/png");
+  pictures.add(pathname);
+}
+assert.equal(pictures.size, 7, "Every shared page needs its own picture");
+console.log("PASS share cards");
 const notFound = await fetch(base + "/nonexistent-performance-check");
 assert.equal(notFound.status, 404);
 const chatbot = await fetch(base + "/chatbot", { redirect: "manual" });

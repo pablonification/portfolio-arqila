@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share-card";
 import StackIcon from "tech-stack-icons";
 import ProjectPage, { StackImage, type Project } from "@/components/project/ProjectPage";
 
 export const metadata: Metadata = {
   title: "8EH Radio ITB",
   description: "A radio streaming and content site for ITB students.",
+  ...shareCard("8ehradioitb"),
 };
 
 const tech = (name: string, icon: string) => ({

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share-card";
 import StackIcon from "tech-stack-icons";
 import ProjectPage, { StackImage, type Project } from "@/components/project/ProjectPage";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "Spakbor Hills",
   description:
     "A farming life simulation game inspired by Stardew Valley, built with Java.",
+  ...shareCard("spakbor-hills"),
 };
 
 const icon = (name: string) => <StackIcon name={name} />;

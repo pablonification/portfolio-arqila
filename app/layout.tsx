@@ -39,20 +39,20 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Arqila Surya Putra" }],
   creator: "Arqila Surya Putra",
-  metadataBase: new URL("https://arqilasp.com"),
+  // The address the site answers at. Without the www it redirects, and some apps will not follow that for a preview picture.
+  metadataBase: new URL("https://www.arqilasp.com"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Arqila Surya Putra Portfolio",
-    title: "Arqila Surya Putra | Portfolio",
-    description:
-      "Portfolio of Arqila Surya Putra - Software Developer showcasing projects, works, and skills.",
+    siteName: "Arqila Surya Putra",
+    url: "/",
+    title: "Arqila Surya Putra",
+    description: "AI and software engineer. I build things people actually use.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arqila Surya Putra | Portfolio",
-    description:
-      "Portfolio of Arqila Surya Putra - Software Developer showcasing projects, works, and skills.",
+    title: "Arqila Surya Putra",
+    description: "AI and software engineer. I build things people actually use.",
   },
   robots: {
     index: true,

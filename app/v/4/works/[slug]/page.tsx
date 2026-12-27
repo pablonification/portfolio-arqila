@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CasePage from "@/components/brutal/detail/CasePage";
 import { cases, order, work } from "@/components/brutal/detail/cases";
+import { shareCard } from "@/lib/share-card";
 
 type Props = { params: { slug: string } };
 
@@ -21,6 +22,7 @@ export function generateMetadata({ params }: Props): Metadata {
     // Visitors given the new version see this page at /works/<slug>. Search engines are pointed there.
     alternates: { canonical: `/works/${project.slug}` },
     robots: { index: true, follow: true },
+    ...shareCard(project.slug),
   };
 }
 

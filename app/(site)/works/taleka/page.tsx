@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share-card";
 import ProjectPage, { StackImage, type Project } from "@/components/project/ProjectPage";
 
 export const metadata: Metadata = {
   title: "Taleka",
   description:
     "A mobile app that helps keep the Semai language alive, with elder voices, community stories, and an AI coach for learners.",
+  ...shareCard("taleka"),
 };
 
 // Keep the paths as full strings: the image optimizer finds files by scanning for them.
