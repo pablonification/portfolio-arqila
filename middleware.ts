@@ -57,7 +57,7 @@ export function middleware(request: NextRequest) {
   else if (direct) version = "new";
   else if (isVersion(picked)) version = picked;
   else if (onlyOld) version = "old";
-  else if (asked !== "random" && (inPage || pathname !== "/") && isVersion(shown)) version = shown;
+  else if ((inPage || (pathname !== "/" && asked !== "random")) && isVersion(shown)) version = shown;
   else version = Math.random() < NEW_SHARE ? "new" : "old";
 
   const to = version === "new" && !direct ? newPage(pathname) : null;

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
 import { animate, spring } from "@motionone/dom";
+import { pageTop } from "@/components/Runway";
 
 const navItems = [
   { id: "hola", name: "Hola" },
@@ -256,8 +257,8 @@ const Navbar = () => {
 
     event.preventDefault();
     const offset = sectionId === "connect" ? 80 : window.innerHeight * 0.15;
-    const targetTop = sectionId === "hola" ? 0 : section.getBoundingClientRect().top + window.scrollY - offset;
-    const top = Math.max(0, Math.min(targetTop, document.documentElement.scrollHeight - window.innerHeight));
+    const targetTop = sectionId === "hola" ? pageTop() : section.getBoundingClientRect().top + window.scrollY - offset;
+    const top = Math.max(pageTop(), Math.min(targetTop, document.documentElement.scrollHeight - window.innerHeight));
     pendingScrollRef.current = { section: sectionId, top };
     setActiveTab(sectionId);
     window.scrollTo({

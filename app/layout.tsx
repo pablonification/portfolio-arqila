@@ -45,7 +45,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Arqila Surya Putra",
-    url: "/",
     title: "Arqila Surya Putra",
     description: "AI and software engineer. I build things people actually use.",
   },
