@@ -45,10 +45,23 @@ body {
     0 18px 34px -18px rgb(40 30 50 / 30%);
 }
 
-/* Content respects the notch; the document background fills the display. */
+/* Content respects the notch; the document background fills the display.
+   A pattern printed on that background uses --bleed as its inset, so it runs
+   on behind the notch instead of stopping under it. */
 .site-content {
+  --above: 0px;
+  --bleed: calc(-1 * env(safe-area-inset-top, 0px) - var(--above)) calc(-1 * env(safe-area-inset-right, 0px)) 0
+    calc(-1 * env(safe-area-inset-left, 0px));
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
     env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* iPhone browsers start the page under the status bar and report no inset for it
+   (X's reports one as well, and leaves twice the gap). What shows up there is
+   whatever is printed above the top of the page, so patterns start further up:
+   far enough that pulling the page down does not show where they end. */
+@media (hover: none) and (pointer: coarse) {
+  .site-content { --above: 320px; }
 }
 
 .island-nav {

@@ -19,7 +19,7 @@
 
 .sheet {
   position: absolute;
-  inset: 0;
+  inset: var(--bleed);
   view-transition-name: hero-sheet;
   border-radius: 0 0 28px 28px;
   background:
