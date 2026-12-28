@@ -39,31 +39,31 @@ const cards = [
     slug: "taleka",
     lines: ["TALEKA"],
     what: "A mobile app that keeps the Semai language alive.",
-    print: { src: "taleka-card1.png", at: [0.52, 0.45], zoom: 1.1, box: [690, -12, 500, 625], dot: 6, tone: [0.86, 0.97], fade: [0.2, 0.1] },
+    print: { src: "taleka-card1.png", at: [0.52, 0.45], zoom: 1.1, box: [740, -12, 500, 625], dot: 6, tone: [0.92, 0.98], fade: [0.2, 0.1] },
   },
   {
     slug: "8ehradioitb",
     lines: ["8EH", "RADIO ITB"],
     what: "Live audio, podcasts and articles for ITB's campus radio.",
-    print: { src: "8eh-card1.webp", at: [0.52, 0.52], zoom: 1.26, box: [720, 10, 480, 600], dot: 7, tone: [0.6, 0.88], fade: [0.24, 0.14] },
+    print: { src: "8eh-card1.webp", at: [0.52, 0.52], zoom: 1.26, box: [760, 10, 480, 600], dot: 7, tone: [0.72, 0.9], fade: [0.24, 0.14] },
   },
   {
     slug: "gep2025",
     lines: ["GEP", "2025"],
     what: "The website for LFM ITB's yearly student art exhibition.",
-    print: { src: "ludic_pic1.webp", at: [0.5, 0.54], zoom: 1.3, box: [680, 10, 490, 612], dot: 7, tone: [0.42, 0.86], fade: [0.26, 0.14] },
+    print: { src: "ludic_pic1.webp", at: [0.5, 0.54], zoom: 1.3, box: [640, -20, 540, 675], dot: 7, tone: [0.5, 0.86], fade: [0.26, 0.14] },
   },
   {
     slug: "meddocs-wjc",
     lines: ["MEDDOCS", "WJC"],
     what: "Events, memberships and payments for a motorcycle community.",
-    print: { src: "pages/meddocs.webp", at: [0.8, 0.04], zoom: 2.3, box: [560, 0, 660, 600], dot: 7, tone: [0.07, 0.3], fade: [0.2, 0.16] },
+    print: { src: "pages/meddocs.webp", at: [0.848, 0.04], zoom: 3.3, box: [780, 0, 460, 630], dot: 7, tone: [0.07, 0.3], fade: [0.2, 0.12] },
   },
   {
     slug: "spakbor-hills",
     lines: ["SPAKBOR", "HILLS"],
     what: "A farming game inspired by Stardew Valley, written in Java.",
-    print: { src: "spakbor-1.webp", at: [0.5, 0.47], zoom: 2.9, box: [716, -8, 560, 630], dot: 3.2, tone: [0.62, 0.8], fade: [0.06, 0.06] },
+    print: { src: "spakbor-1.webp", at: [0.498, 0.442], zoom: 4.1, box: [840, 200, 350, 380], dot: 3.2, tone: [0.62, 0.8], fade: [0.04, 0.04] },
   },
 ];
 
