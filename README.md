@@ -70,7 +70,7 @@ npm run check:production -- http://localhost:3000
 
 Use `OptimizedImage` for page media, with explicit `sizes` matching its displayed width. Work covers use `priority`; images below the fold stay lazy. The 3D contact card and tech-stack physics load near the viewport with reserved skeleton layouts, and their animation loops pause offscreen. Fonts are local WOFF2 files; their licenses are in `app/fonts/`.
 
-The pictures shown when a link is shared are `app/opengraph-image.png` for the home page and `public/share/<slug>.png` for each project. `node scripts/share-cards.mjs` draws all of them (it needs Google Chrome); `lib/share-card.ts` puts them on the project pages.
+The pictures shown when a link is shared are `app/opengraph-image.png` for the home page and `public/share/<slug>.png` for each project. `node scripts/share-cards.mjs` draws all of them (it needs Google Chrome; outside macOS, set `CHROME` to its path); `lib/share-card.ts` puts them on the project pages.
 
 `npm run check:production -- <base-url>` checks the served production routes, image previews, responsive image sizing, redirects, and the initial JavaScript budget. Run it after `npm run build` and `npm run start`.
 

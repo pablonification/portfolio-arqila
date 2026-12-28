@@ -13,7 +13,7 @@ import { usePathname } from "next/navigation";
 */
 const RUNWAY = 64;
 
-const RUNWAY_REST = `if(document.documentElement.hasAttribute("data-runway")&&!location.hash&&scrollY<${RUNWAY})scrollTo({top:${RUNWAY},behavior:"instant"})`;
+const RUNWAY_REST = `if(document.documentElement.hasAttribute("data-runway")&&!document.getElementById(location.hash.slice(1))&&scrollY<${RUNWAY})scrollTo({top:${RUNWAY},behavior:"instant"})`;
 
 /** Where the top of the page is: below the extra strip, when there is one. */
 export const pageTop = () => (document.documentElement.hasAttribute("data-runway") ? RUNWAY : 0);
@@ -23,8 +23,10 @@ export default function Runway() {
   const pathname = usePathname();
 
   // A new page opens at the very top. Move past the strip before it is painted.
+  // A link to a section scrolls there by itself, if that section exists.
   useLayoutEffect(() => {
-    if (!window.location.hash && window.scrollY < pageTop()) window.scrollTo({ top: pageTop(), behavior: "instant" });
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (!section && window.scrollY < pageTop()) window.scrollTo({ top: pageTop(), behavior: "instant" });
   }, [pathname]);
 
   // Whoever scrolls into the strip is brought back once they let go.
