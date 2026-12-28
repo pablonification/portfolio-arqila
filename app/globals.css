@@ -45,10 +45,22 @@ body {
     0 18px 34px -18px rgb(40 30 50 / 30%);
 }
 
-/* Content respects the notch; the document background fills the display. */
+/* Content respects the notch; the document background fills the display.
+   A pattern printed on that background uses --bleed as its inset, so it runs
+   on behind the notch instead of stopping under it. */
 .site-content {
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+  --runway: 0px;
+  --bleed: calc(-1 * env(safe-area-inset-top, 0px) - var(--runway)) calc(-1 * env(safe-area-inset-right, 0px)) 0
+    calc(-1 * env(safe-area-inset-left, 0px));
+  padding: calc(env(safe-area-inset-top, 0px) + var(--runway)) env(safe-area-inset-right, 0px)
     env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* The extra strip that fills the space behind the clock in Safari 26 on iPhone.
+   The page rests just below it: see components/Runway.tsx. */
+html[data-runway] .site-frame {
+  --runway: 64px;
+  min-height: calc(100lvh + var(--runway));
 }
 
 .island-nav {

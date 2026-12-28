@@ -21,7 +21,7 @@
   --thread: color-mix(in srgb, var(--ink) 11%, transparent);
   content: "";
   position: absolute;
-  inset: 0;
+  inset: var(--bleed);
   pointer-events: none;
   background: var(--grain);
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 12rem), transparent);

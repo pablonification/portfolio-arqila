@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share-card";
 import StackIcon from "tech-stack-icons";
 import ProjectPage, { StackImage, type Project } from "@/components/project/ProjectPage";
 import { ganesaSpace } from "@/lib/ganesa-space";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: "Ganesa Space",
   description:
     "A community platform for ITB students, with anonymous posts, AnonChat matchmaking, a token wallet, and DelVote community moderation.",
+  ...shareCard("ganesa-space"),
 };
 
 const icon = (name: string, stackIcon: string) => ({

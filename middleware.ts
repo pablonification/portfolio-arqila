@@ -2,14 +2,15 @@ import { NextResponse, type NextRequest } from "next/server";
 
 /*
   Two versions of the site live at the same addresses: the original one and the
-  new one (the pages under /v/4). Every page load (a visit or a refresh) draws one
-  of them at random. Clicking a link inside the page stays in the design that was
-  drawn, so the site does not change look between two clicks.
+  new one (the pages under /v/4). Every load of the home page (a visit or a refresh)
+  draws one of them at random. Project pages stay in the design that was drawn, also
+  when they are refreshed or opened in a new tab, so the site never changes look
+  between the home page and a project. A project opened first draws one itself.
 
   To look at a version yourself, add ?v= to any address:
     ?v=old     the original site
     ?v=new     the new site
-    ?v=random  back to a new draw on every load
+    ?v=random  draw again, and go back to a new draw on every load of the home page
   ?v=old and ?v=new stick until the browser is closed or ?v=random is used.
 */
 
@@ -19,9 +20,9 @@ type Version = "old" | "new";
 // A new name: the old "site-version" cookie held a 90-day random draw, not a pick, so it is cleared.
 const PICKED = "site-pick";
 const LEGACY = "site-version";
-// The version drawn for the page that is open, so its links stay in the same design.
+// The version last shown, so project pages and links stay in the same design.
 const SHOWN = "site-shown";
-// The share of page loads that get the new site.
+// The share of draws that get the new site.
 const NEW_SHARE = 0.5;
 // Where the new version's pages really are.
 const NEW_HOME = "/v/4";
@@ -56,7 +57,7 @@ export function middleware(request: NextRequest) {
   else if (direct) version = "new";
   else if (isVersion(picked)) version = picked;
   else if (onlyOld) version = "old";
-  else if (inPage && isVersion(shown)) version = shown;
+  else if ((inPage || (pathname !== "/" && asked !== "random")) && isVersion(shown)) version = shown;
   else version = Math.random() < NEW_SHARE ? "new" : "old";
 
   const to = version === "new" && !direct ? newPage(pathname) : null;

@@ -1,5 +1,6 @@
 "use client";
 
+import { pageTop } from "@/components/Runway";
 import { useSyncExternalStore } from "react";
 import { BORING_KEY } from "@/lib/boring-mode";
 
@@ -40,7 +41,7 @@ function setBoring(next: boolean) {
     root().removeAttribute("data-leaving");
     // Coming back, the stickers wait for the sheet to finish growing.
     root().toggleAttribute("data-returning", !next && morph);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: pageTop(), behavior: "instant" });
     window.dispatchEvent(new Event(CHANGE));
   };
 
