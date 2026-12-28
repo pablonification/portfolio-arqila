@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
   is content that has scrolled past the top. So on those phones the page gets a
   short extra strip at the top (see --runway in globals.css) and rests just below
   it: the background runs up behind the clock, and everything else stays put.
-  In-app browsers such as X's use the same Safari. Later versions behave differently.
+  In-app browsers that identify as Safari 26 get it too. Later versions behave differently.
 */
 const RUNWAY = 64;
 
