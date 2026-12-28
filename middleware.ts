@@ -11,7 +11,8 @@ import { NextResponse, type NextRequest } from "next/server";
     ?v=old     the original site
     ?v=new     the new site
     ?v=random  draw again, and go back to a new draw on every load of the home page
-  ?v=old and ?v=new stick until the browser is closed or ?v=random is used.
+  ?v=old and ?v=new stick until the browser is closed or ?v=random is used. Only a page still
+  open in the other design goes on opening projects in its own.
 */
 
 type Version = "old" | "new";
@@ -20,7 +21,8 @@ type Version = "old" | "new";
 // A new name: the old "site-version" cookie held a 90-day random draw, not a pick, so it is cleared.
 const PICKED = "site-pick";
 const LEGACY = "site-version";
-// The version last shown, so project pages and links stay in the same design.
+// The version on screen, so project pages and links stay in the same design. components/KeepDesign.tsx keeps it
+// true to the page being looked at when another tab draws the other one.
 const SHOWN = "site-shown";
 // The share of draws that get the new site.
 const NEW_SHARE = 0.5;
@@ -55,9 +57,10 @@ export function middleware(request: NextRequest) {
   let version: Version;
   if (isVersion(asked)) version = asked;
   else if (direct) version = "new";
-  else if (isVersion(picked)) version = picked;
-  else if (onlyOld) version = "old";
+  // It looks the same either way, so a design picked with ?v= is kept for the next page.
+  else if (onlyOld) version = isVersion(picked) ? picked : "old";
   else if ((inPage || (pathname !== "/" && asked !== "random")) && isVersion(shown)) version = shown;
+  else if (isVersion(picked)) version = picked;
   else version = Math.random() < NEW_SHARE ? "new" : "old";
 
   const to = version === "new" && !direct ? newPage(pathname) : null;

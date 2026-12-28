@@ -3,6 +3,7 @@ import { otherWorks } from "@/lib/other-works";
 import Image from "@/components/OptimizedImage";
 import Link from "next/link";
 import { DeferredLanyard, DeferredTechStack } from "@/components/DeferredHomeContent";
+import KeepDesign from "@/components/KeepDesign";
 import SpotiBar from "@/components/SpotiBar";
 import { About, Hero, Works } from "@/components/home";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -22,6 +23,7 @@ export default function Page() {
 
   return (
     <>
+      <KeepDesign design="old" />
       <Hero />
 
       <Works />

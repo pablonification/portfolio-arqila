@@ -72,6 +72,16 @@ for (const shown of ["new", "old"]) {
     }
   }
 }
+// Also when a design was picked with ?v= somewhere else since: the page the click came from wins.
+for (const [shown, picked] of [["new", "old"], ["old", "new"]]) {
+  const response = await fetch(base + "/works/taleka", { headers: { cookie: `site-shown=${shown}; site-pick=${picked}` } });
+  assert.equal(response.status, 200);
+  assert.equal(/data-brutal="case"/.test(await response.text()), shown === "new", `/works/taleka must stay in the ${shown} design`);
+}
+// The original-only pages leave a picked design alone.
+const onlyOld = await fetch(base + "/experiences", { headers: { cookie: "site-shown=new; site-pick=new" } });
+assert.equal(onlyOld.status, 200);
+assert.doesNotMatch(onlyOld.headers.get("set-cookie") ?? "", /site-shown/, "/experiences must not change the design");
 console.log("PASS projects keep the design shown");
 // A shared link has its own picture, the same in both designs, and it is really there.
 const pictures = new Set();
