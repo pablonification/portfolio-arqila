@@ -65,7 +65,9 @@ console.log("PASS random split");
 for (const shown of ["new", "old"]) {
   for (const dest of ["document", "empty"]) {
     for (let visit = 0; visit < 10; visit++) {
-      const html = await (await fetch(base + "/works/taleka", { headers: { cookie: `site-shown=${shown}`, "sec-fetch-dest": dest } })).text();
+      const response = await fetch(base + "/works/taleka", { headers: { cookie: `site-shown=${shown}`, "sec-fetch-dest": dest } });
+      assert.equal(response.status, 200);
+      const html = await response.text();
       assert.equal(/data-brutal="case"/.test(html), shown === "new", `/works/taleka (${dest}) must stay in the ${shown} design`);
     }
   }
