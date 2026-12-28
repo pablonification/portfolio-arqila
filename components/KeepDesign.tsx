@@ -7,34 +7,35 @@ import { useEffect } from "react";
   project page's design from the site-shown cookie, but another tab, or the browser
   loading the home page in the background, can change that cookie while this page is
   open. So the page writes its own design back before anything on it can open a link.
+  Goes on the pages that exist in both designs. A page still in the background leaves
+  the cookie alone, and some embedded frames do not allow cookies at all.
 */
-const cookie = (design: "old" | "new") => `site-shown=${design}; path=/; samesite=lax`;
+type Design = "old" | "new";
+const cookie = (design: Design) => `site-shown=${design}; path=/; samesite=lax`;
 
-export default function KeepDesign({ design }: { design: "old" | "new" }) {
+// For a link opened before the page is ready.
+const early = (design: Design) =>
+  `(function(){function k(){try{if(document.visibilityState==="visible")document.cookie="${cookie(design)}"}catch(e){}}k();document.addEventListener("visibilitychange",k,{once:true})})()`;
+
+// Scrolling counts too: links coming into view are loaded early. "click" is for screen readers, "beforeunload" for a reload.
+const EVENTS = ["pageshow", "focus", "scroll", "pointerover", "pointerdown", "touchstart", "keydown", "click", "beforeunload"];
+
+export default function KeepDesign({ design }: { design: Design }) {
   useEffect(() => {
     const keep = () => {
-      if (document.visibilityState === "visible" && !document.cookie.split("; ").includes(`site-shown=${design}`)) document.cookie = cookie(design);
+      try {
+        if (document.visibilityState === "visible" && !document.cookie.split("; ").includes(`site-shown=${design}`)) document.cookie = cookie(design);
+      } catch {}
     };
-    // Links coming into view are loaded early, so scrolling counts too, but not on every frame.
-    let last = -Infinity;
-    const scrolled = (event: Event) => {
-      if (event.timeStamp - last < 200) return;
-      last = event.timeStamp;
-      keep();
-    };
-    const events = ["pageshow", "focus", "pointerover", "pointerdown", "touchstart", "keydown"] as const;
     const options = { capture: true, passive: true };
     keep();
     document.addEventListener("visibilitychange", keep);
-    window.addEventListener("scroll", scrolled, options);
-    events.forEach((name) => window.addEventListener(name, keep, options));
+    EVENTS.forEach((name) => window.addEventListener(name, keep, options));
     return () => {
       document.removeEventListener("visibilitychange", keep);
-      window.removeEventListener("scroll", scrolled, options);
-      events.forEach((name) => window.removeEventListener(name, keep, options));
+      EVENTS.forEach((name) => window.removeEventListener(name, keep, options));
     };
   }, [design]);
 
-  // For a link opened before the page is ready. A page still in the background leaves the cookie alone.
-  return <script dangerouslySetInnerHTML={{ __html: `if(document.visibilityState==="visible")document.cookie="${cookie(design)}"` }} />;
+  return <script dangerouslySetInnerHTML={{ __html: early(design) }} />;
 }
