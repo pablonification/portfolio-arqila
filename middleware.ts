@@ -20,7 +20,8 @@ type Version = "old" | "new";
 // A new name: the old "site-version" cookie held a 90-day random draw, not a pick, so it is cleared.
 const PICKED = "site-pick";
 const LEGACY = "site-version";
-// The version last shown, so project pages and links stay in the same design.
+// The version on screen, so project pages and links stay in the same design. components/KeepDesign.tsx keeps it
+// true to the page being looked at when another tab draws the other one.
 const SHOWN = "site-shown";
 // The share of draws that get the new site.
 const NEW_SHARE = 0.5;
@@ -55,9 +56,9 @@ export function middleware(request: NextRequest) {
   let version: Version;
   if (isVersion(asked)) version = asked;
   else if (direct) version = "new";
-  else if (isVersion(picked)) version = picked;
   else if (onlyOld) version = "old";
   else if ((inPage || (pathname !== "/" && asked !== "random")) && isVersion(shown)) version = shown;
+  else if (isVersion(picked)) version = picked;
   else version = Math.random() < NEW_SHARE ? "new" : "old";
 
   const to = version === "new" && !direct ? newPage(pathname) : null;
